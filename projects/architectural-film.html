@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Architectural Film - Erick Sabando</title>
+<meta name="description" content="Serpentine Hall, an architectural music video of the Echo Basin studio project, rendered in Unreal Engine 5." />
+<link rel="icon" href="../favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse 120% 90% at 50% -10%, #2a2a2f, #121214 72%);
+    color: #f2f2f5;
+    font-family: "Archivo", system-ui, sans-serif;
+    display: flex; flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.6rem clamp(1.5rem, 4vw, 3.5rem);
+    border-bottom: 1px solid rgba(255,255,255,0.10);
+  }
+  .back {
+    font-family: "Geist Mono", monospace; font-size: 0.76rem; text-transform: uppercase;
+    letter-spacing: 0.18em; color: #a51c30; text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease; display: inline-block;
+  }
+  .back:hover { color: #fff; transform: translateX(-3px); }
+  .brand {
+    font-family: "Geist Mono", monospace; font-size: 0.74rem; letter-spacing: 0.16em;
+    text-transform: uppercase; color: rgba(242,242,245,0.6);
+  }
+  main {
+    flex: 1; display: flex; flex-direction: column; justify-content: flex-start;
+    padding: clamp(3rem, 7vw, 5rem) clamp(1.5rem, 4vw, 3.5rem) 7rem; width: 100%; max-width: 1200px;
+  }
+  .eyebrow {
+    font-family: "Geist Mono", monospace; color: #a51c30; text-transform: uppercase;
+    letter-spacing: 0.22em; font-size: 0.8rem; margin-bottom: 1rem;
+  }
+  h1 {
+    font-family: "Anton", "Impact", sans-serif; text-transform: uppercase;
+    font-size: clamp(3rem, 13vw, 9rem); line-height: 0.9; letter-spacing: 0.02em;
+  }
+  .lead {
+    margin-top: 1.6rem; max-width: 56ch; color: rgba(242,242,245,0.72);
+    font-size: 1.12rem; line-height: 1.65;
+  }
+  .film { margin-top: 2.8rem; max-width: 980px; }
+  .vid { border-radius: 12px; overflow: hidden; background: #000;
+    border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 16px 44px rgba(0,0,0,0.45); }
+  .vid iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .vid-wide { width: 100%; aspect-ratio: 16 / 9; position: relative; }
+  .film-facade { all: unset; display: block; position: absolute; inset: 0; }
+  .film-facade img { display: block; width: 100%; height: 100%; object-fit: cover;
+    transition: transform 1.2s cubic-bezier(.2,.7,.2,1), filter 0.6s ease; filter: brightness(0.92); }
+  .film-facade:hover img, .film-facade:focus-visible img { transform: scale(1.025); filter: brightness(1); }
+  .film-facade .play {
+    position: absolute; left: 50%; top: 50%; width: 88px; height: 88px; margin: -44px 0 0 -44px;
+    border-radius: 50%; background: rgba(10,10,11,0.55); border: 1px solid rgba(255,255,255,0.7);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+  .film-facade .play::after {
+    content: ""; position: absolute; left: 36px; top: 28px;
+    border-style: solid; border-width: 16px 0 16px 26px;
+    border-color: transparent transparent transparent #fff;
+  }
+  .film-facade:hover .play, .film-facade:focus-visible .play { background: #a51c30; transform: scale(1.06); }
+  .film-facade:focus-visible { outline: 2px solid #a51c30; outline-offset: 4px; }
+  .anim { margin-top: 5rem; padding-top: 3rem; border-top: 1px solid rgba(255,255,255,0.10); max-width: 1100px; }
+  .anim .eyebrow { margin-bottom: 0.8rem; }
+  .videos { display: flex; flex-wrap: wrap; gap: 1.6rem; margin-top: 1.8rem; align-items: flex-start; }
+  .vid-item { display: grid; gap: 0.6rem; }
+  .vid-item.wide { flex: 1 1 560px; max-width: 760px; }
+  .vid-item.short { flex: 0 0 300px; max-width: 300px; }
+  .vid-reel { aspect-ratio: 16 / 9; }
+  .vid-short { aspect-ratio: 9 / 16; }
+  @media (max-width: 640px) { .vid-item.wide, .vid-item.short { flex-basis: 100%; max-width: 100%; } }
+  @media (max-width: 640px) {
+    .film-facade .play { width: 62px; height: 62px; margin: -31px 0 0 -31px; }
+    .film-facade .play::after { left: 25px; top: 19px; border-width: 12px 0 12px 19px; }
+  }
+  .film-cap { margin-top: 1.4rem; display: grid; gap: 0.7rem; }
+  .film-title { font-family: "Anton", "Impact", sans-serif; text-transform: uppercase;
+    font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: 0.03em; line-height: 1; }
+  .vid-cap { font-family: "Geist Mono", monospace; font-size: 0.7rem;
+    text-transform: uppercase; letter-spacing: 0.16em; color: rgba(242,242,245,0.55); }
+  .film-desc { max-width: 62ch; color: rgba(242,242,245,0.72); font-size: 1.02rem; line-height: 1.65; }
+  .yt-link { font-family: "Geist Mono", monospace; font-size: 0.74rem; text-transform: uppercase;
+    letter-spacing: 0.18em; color: #a51c30; text-decoration: none; width: fit-content;
+    transition: color 0.3s ease; }
+  .yt-link:hover { color: #fff; }
+  footer {
+    padding: 1.4rem clamp(1.5rem, 4vw, 3.5rem); border-top: 1px solid rgba(255,255,255,0.10);
+    font-family: "Geist Mono", monospace; font-size: 0.72rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: #a51c30;
+  }
+  /* mobile-subpage */
+  @media (max-width: 560px) {
+    header { padding: 1.1rem 1.25rem; }
+    .brand { display: none; }
+    main { padding-left: 1.25rem; padding-right: 1.25rem; }
+  }
+
+  /* North-arrow cursor (after the arrow in the ES logo): solid black in neutral areas,
+     glowing white over anything clickable. Hotspot = arrow tip. */
+  :root {
+    --cur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='%230a0a0b' stroke='%23ffffff' stroke-opacity='0.85' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E") 16 3, auto;
+    --cur-hot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.05' stroke-width='6.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='5.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.12' stroke-width='4.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.18' stroke-width='3.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.3' stroke-width='2.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='%23ffffff' stroke='%231c1c20' stroke-opacity='0.6' stroke-width='0.8' stroke-linejoin='round'/%3E%3C/svg%3E") 16 3, pointer;
+  }
+  html, body { cursor: var(--cur); }
+  a, button, [role="button"], [data-lightbox], .card, .shot, .project, label, summary { cursor: var(--cur-hot); }
+  input, textarea, select { cursor: auto; }
+</style>
+</head>
+<body>
+  <header>
+    <a class="back" href="../portfolio.html">&larr; Back to portfolio</a>
+    <span class="brand">Erick Sabando &middot; Arch &middot; Designer &middot; Drafter &middot; Visualization Artist</span>
+  </header>
+  <main>
+    <div class="eyebrow">[ Architectural Film &middot; Unreal Engine 5 ]</div>
+    <h1>Architectural Film</h1>
+    <p class="lead">Architecture told through motion: cinematic films that move through a building the way a visitor would, alongside animation reels and shorts.</p>
+
+    <figure class="film">
+      <div class="vid vid-wide">
+        <button class="film-facade" type="button" data-yt="eGEan_1aQiM" aria-label="Play Serpentine Hall">
+          <img src="film-thumb.jpg" width="1600" height="900" alt="Serpentine Hall: the hall's plan pieces assembling in mid-air" />
+          <span class="play" aria-hidden="true"></span>
+        </button>
+      </div>
+      <figcaption class="film-cap">
+        <div class="film-title">Serpentine Hall</div>
+        <div class="vid-cap">Echo Basin &middot; ARC 401 &middot; Arizona State University &middot; Unreal Engine 5</div>
+        <p class="film-desc">A winding hall set into the volcanic landscape of Echo Basin, a studio site that takes its cues from Sunset Crater in northern Arizona: cinder slopes, ponderosa pines, and wide open desert light. The film moves through the hall the way a visitor would, letting the music set the pace.</p>
+        <a class="yt-link" href="https://youtu.be/eGEan_1aQiM" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+      </figcaption>
+    </figure>
+
+    <section class="anim">
+      <div class="eyebrow">[ Animation &middot; Time-Based Media ]</div>
+      <h2 class="film-title">Animation</h2>
+      <div class="videos">
+        <div class="vid-item wide">
+          <div class="vid vid-reel">
+            <iframe src="https://www.youtube.com/embed/RU6dE8xi6Kw" title="Animation reel"
+              loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+          <div class="vid-cap">Animation reel</div>
+        </div>
+        <div class="vid-item short">
+          <div class="vid vid-short">
+            <iframe src="https://www.youtube.com/embed/ZO77mt4I2gc" title="Animation short"
+              loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+          <div class="vid-cap">Animation short</div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>&copy; 2026 - Erick Sabando</footer>
+<script>
+/* Click-to-play: show the chosen frame as the poster, and load the YouTube
+   player only when someone presses play (faster page, no YouTube thumbnail). */
+(function () {
+  var f = document.querySelector('.film-facade');
+  if (!f) return;
+  f.addEventListener('click', function () {
+    var id = f.getAttribute('data-yt');
+    var ifr = document.createElement('iframe');
+    ifr.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+    ifr.title = 'Serpentine Hall';
+    ifr.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    ifr.allowFullscreen = true;
+    f.parentNode.replaceChild(ifr, f);
+  });
+})();
+</script>
+<script>
+/* "Back to portfolio": use history.back() only when we came from the main page
+   (restores its scroll position); otherwise follow the plain href. Kept out of
+   an inline onclick because Netlify's Pretty URLs post-processing mangles
+   quotes inside rewritten attributes. */
+(function () {
+  var b = document.querySelector('a.back');
+  if (!b) return;
+  b.addEventListener('click', function (e) {
+    try {
+      var r = new URL(document.referrer);
+      if (r.origin === location.origin &&
+          (r.pathname === '/' || r.pathname.indexOf('portfolio') > -1)) {
+        e.preventDefault();
+        history.back();
+      }
+    } catch (_) {}
+  });
+})();
+</script>
+</body>
+</html>
