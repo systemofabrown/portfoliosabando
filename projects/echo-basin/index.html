@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Echo Basin Interactive - Erick Sabando</title>
+<script>/* the files sit next to this page, so its address has to end with a slash */ if (!/(\/|\.html)$/.test(location.pathname)) location.replace(location.pathname + "/" + location.search + location.hash);</script>
+<meta name="description" content="A whole town you can explore in the browser: fly over the crater, ride the gondolas, walk through Serpentine Hall, change the time and weather, and open live plans and sections. Built by Erick Sabando in Unreal Engine 5, then converted for the web.">
+<link rel="canonical" href="https://portfoliosabando.netlify.app/projects/echo-basin/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Echo Basin Interactive">
+<meta property="og:description" content="A whole town you can explore in the browser: fly over the crater, ride the gondolas, walk through Serpentine Hall, change the time and weather, and open live plans and sections. Built by Erick Sabando in Unreal Engine 5, then converted for the web.">
+<meta property="og:url" content="https://portfoliosabando.netlify.app/projects/echo-basin/">
+<meta property="og:image" content="https://portfoliosabando.netlify.app/projects/echo-basin/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display&display=swap">
+<link rel="stylesheet" href="app.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.7.8/build/index.module.js","meshopt":"https://cdn.jsdelivr.net/npm/meshoptimizer@1.3.0/meshopt_decoder.mjs"}}</script>
+<style>#menu header .home{color:inherit;text-decoration:none;pointer-events:auto;padding:10px 12px 10px 0;margin:-10px 0}#menu header .home:hover,#menu header .home:focus-visible{text-decoration:underline;text-underline-offset:.35em}</style>
+</head>
+<body data-mode="boot" data-site="1">
+
+<div id="stage"><canvas id="view" aria-label="Echo Basin, the live 3D town" tabindex="-1"></canvas><div id="still" aria-hidden="true"></div></div>
+<div id="tags" aria-hidden="true"></div>
+
+<img id="es" src="logo/es.webp" alt="Erick Sabando" width="329" height="220">
+
+<!-- in-game screen -->
+<div id="hud" hidden>
+  <div class="tl">
+    <button id="clock" aria-label="Time of day. Opens Time and Weather"><span id="ck">5:00</span><sup id="ap">PM</sup></button>
+    <div class="wx"><button id="wxBtn" aria-expanded="false" aria-controls="wxList"><b id="wxName">Fair</b><i id="wxAuto">auto</i></button><div id="wxList" hidden></div></div>
+    <div id="modes" role="group" aria-label="Way of moving" hidden></div><p id="mhint" aria-live="polite" hidden></p>
+    <button id="backTown" class="pill" hidden><span>&lt; Back to town</span><kbd>T</kbd></button>
+  </div>
+  <button id="helpBtn" class="round" aria-label="Help" aria-expanded="false">?</button>
+  <div id="help" class="glass" hidden></div>
+  <div class="tr"><button id="menuBtn" aria-expanded="false" aria-controls="menuList"><span>Menu</span><svg viewBox="0 0 18 12" aria-hidden="true"><path d="M0 1h18M0 6h18M0 11h18"/></svg></button><div id="menuList" class="glass" hidden></div></div>
+  <aside id="views" hidden aria-label="Model views"></aside>
+  <aside id="wxPanel" class="glass" hidden aria-label="Time and weather"></aside>
+  <div class="bl"><p id="sub"></p><div class="ttl"><img id="tlogo" src="logo/lopez.webp" alt="Lopez + Associates" hidden><h1 id="title">Echo Basin</h1></div></div>
+  <div id="card" class="glass" hidden></div>
+  <div class="br"><button id="twBtn" class="pill" aria-expanded="false" aria-controls="wxPanel">Time &amp; Weather</button><canvas id="dart" width="96" height="76" aria-hidden="true"></canvas><button id="map" aria-label="Map of the town. Tap a building to fly there"><canvas id="mapC" width="376" height="376"></canvas></button></div>
+  <div id="prompt" hidden></div>
+  <div id="stick" hidden aria-hidden="true"><i></i></div><div id="touch" hidden><button id="tUp" aria-label="Up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button><button id="tDn" aria-label="Down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></div>
+</div>
+
+<!-- start menu -->
+<main id="menu" hidden>
+  <div class="grid" aria-hidden="true"></div>
+  <header><a class="home" href="../interactive-arch-viz.html">&larr; Back to portfolio</a><span class="c">Choose an experience</span><span id="mNum">01 / 07</span></header>
+  <section id="mCard" aria-live="polite"><h1 id="mTitle"></h1><p id="mLine"></p><button id="mGo">Select</button></section>
+  <footer>
+    <div class="who"><img src="logo/asu.webp" alt="Arizona State University"><p><b>ARC 401</b><span>Lopez + Associates, CZR, Diversity, Lucky6, MNM, 828</span></p></div>
+    <div class="nav"><button id="mPrev" aria-label="Previous experience">&lt;</button><div id="mDots"></div><button id="mNext" aria-label="Next experience">&gt;</button></div>
+    <button id="mFull">Full screen</button>
+  </footer>
+</main>
+
+<!-- gallery, cinema, technical area, extras -->
+<div id="page" hidden role="dialog" aria-modal="true" aria-labelledby="pgT"></div>
+<div id="viewer" hidden role="dialog" aria-modal="true" aria-label="Drawing"></div>
+
+<!-- first words, before any library arrives -->
+<div id="load"><div><h1>Echo Basin</h1><p id="ldT">A town set in a volcanic landscape, modeled on the real terrain of Sunset Crater, Arizona.</p><div class="bar"><i id="ldB"></i></div><p id="ldS">Starting</p></div></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

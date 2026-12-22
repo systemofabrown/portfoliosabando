@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Portfolio - Erick Sabando</title>
+<meta name="description" content="The portfolio of Erick Sabando, architectural designer: Serpentine Hall, Echo Basin Interactive, the Yavapai-Apache Cultural Center, Gugulethu Kindergarten and Moonlight Library. 44 pages to flip through.">
+<meta property="og:title" content="Erick Sabando - Portfolio">
+<meta property="og:description" content="Architecture, real-time visualization and drawings in 44 pages.">
+<meta property="og:image" content="https://portfoliosabando.netlify.app/projects/portfolio-thumb.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse 120% 90% at 50% -10%, #2a2a2f, #121214 72%);
+    color: #f2f2f5;
+    font-family: "Archivo", system-ui, sans-serif;
+    display: flex; flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.6rem clamp(1.5rem, 4vw, 3.5rem);
+    border-bottom: 1px solid rgba(255,255,255,0.10);
+  }
+  .back {
+    font-family: "Geist Mono", monospace; font-size: 0.76rem; text-transform: uppercase;
+    letter-spacing: 0.18em; color: #a51c30; text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease; display: inline-block;
+  }
+  .back:hover { color: #fff; transform: translateX(-3px); }
+  .brand {
+    font-family: "Geist Mono", monospace; font-size: 0.74rem; letter-spacing: 0.16em;
+    text-transform: uppercase; color: rgba(242,242,245,0.6);
+  }
+  main {
+    flex: 1; display: flex; flex-direction: column; justify-content: flex-start;
+    padding: clamp(3rem, 7vw, 5rem) clamp(1.5rem, 4vw, 3.5rem) 7rem; width: 100%; max-width: 1200px;
+  }
+  .eyebrow {
+    font-family: "Geist Mono", monospace; color: #a51c30; text-transform: uppercase;
+    letter-spacing: 0.22em; font-size: 0.8rem; margin-bottom: 1rem;
+  }
+  h1 {
+    font-family: "Anton", "Impact", sans-serif; text-transform: uppercase;
+    font-size: clamp(3rem, 13vw, 9rem); line-height: 0.9; letter-spacing: 0.02em;
+  }
+  .lead {
+    margin-top: 1.6rem; max-width: 56ch; color: rgba(242,242,245,0.72);
+    font-size: 1.12rem; line-height: 1.65;
+  }
+
+  main { max-width: none; padding-bottom: 4rem; }
+  .intro { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 3rem; }
+  h1 { font-size: clamp(3rem, 8vw, 6rem); }
+  .lead { margin: 0 0 0.4rem; max-width: 40ch; }
+
+  /* the book: two facing pages where there is room, one page on a phone */
+  .book { margin-top: clamp(1.6rem, 3.5vw, 2.6rem); outline: none; }
+  .stage { position: relative; display: flex; justify-content: center; touch-action: pan-y pinch-zoom; }
+  .spread { position: relative; width: min(100%, calc((100vh - 15rem) * 2.6667)); aspect-ratio: 24 / 9; }
+  .one .spread { width: min(100%, calc((100vh - 15rem) * 1.3333)); aspect-ratio: 4 / 3; }
+  .leaf { position: absolute; inset: 0; display: flex; justify-content: center; transition: opacity 0.28s ease, transform 0.36s cubic-bezier(.2,.7,.2,1); }
+  .leaf.from-r { opacity: 0; transform: translateX(2.5%); } .leaf.from-l { opacity: 0; transform: translateX(-2.5%); }
+  .leaf.gone { opacity: 0; }
+  .spread { cursor: var(--cur-hot); }
+  .pg { position: relative; flex: 0 0 50%; height: 100%; background: #26262b center / cover no-repeat; box-shadow: 0 18px 50px rgba(0,0,0,0.5); }
+  .one .pg { flex-basis: 100%; }
+  .pg img { display: block; width: 100%; height: 100%; }
+  .pg a { position: absolute; border-radius: 4px; } .pg a:focus-visible, .pg a:hover { outline: 2px solid #a51c30; outline-offset: 3px; }
+  .leaf .pg + .pg::before { content: ""; position: absolute; z-index: 1; inset: 0 auto 0 0; width: 3%; background: linear-gradient(90deg, rgba(0,0,0,0.20), rgba(0,0,0,0)); pointer-events: none; }
+  .turn {
+    width: 2.75rem; height: 2.75rem; border-radius: 50%; color: #fff; border: 1px solid rgba(255,255,255,0.32); background: none; display: grid; place-items: center; transition: background 0.25s ease, opacity 0.25s ease;
+  }
+  .turn svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 2; }
+  .turn:hover { background: #a51c30; border-color: #a51c30; } .turn[disabled] { opacity: 0.3; pointer-events: none; }
+  .pager { display: flex; align-items: center; gap: 0.9rem; }
+
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.6rem; margin-top: 1.2rem; }
+  .count { font-family: "Geist Mono", monospace; font-size: 0.82rem; letter-spacing: 0.08em; color: rgba(242,242,245,0.8); min-width: 10.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+  .chapters { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; flex: 1 1 24rem; }
+  .chapters a { color: rgba(242,242,245,0.66); text-decoration: none; font-size: 0.92rem; padding: 0.35rem 0; border-bottom: 1px solid transparent; }
+  .chapters a:hover { color: #fff; } .chapters a[aria-current] { color: #fff; border-bottom-color: #a51c30; }
+  .acts { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; font-family: "Geist Mono", monospace; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.14em; color: #fff; text-decoration: none;
+    padding: 0.85rem 1.2rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3); background: none; transition: background 0.3s ease, border-color 0.3s ease;
+  }
+  .btn:hover { border-color: #fff; } .btn.red { background: #a51c30; border-color: #a51c30; } .btn.red:hover { background: #c4243b; border-color: #c4243b; }
+  .strip { display: flex; gap: 0.5rem; margin-top: 1.3rem; padding: 4px 4px 0.8rem; overflow-x: auto; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.3) transparent; }
+  .strip button { flex: none; display: flex; padding: 0; border: 0; background: #26262b; border-radius: 3px; overflow: hidden; opacity: 0.62; transition: opacity 0.2s ease; }
+  .strip img { display: block; width: 80px; height: 60px; }
+  .strip button:hover { opacity: 1; } .strip button[aria-current] { opacity: 1; outline: 2px solid #a51c30; outline-offset: 2px; }
+  button { font: inherit; } :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .book:fullscreen { margin: 0; background: #0e0e11; padding: 1rem; display: flex; flex-direction: column; justify-content: center; }
+  .book:fullscreen .strip { display: none; }
+  .book:fullscreen .spread { width: min(100%, calc((100vh - 6.5rem) * 2.6667)); } .book.one:fullscreen .spread { width: min(100%, calc((100vh - 6.5rem) * 1.3333)); }
+  @media (max-width: 760px) {
+    main { padding: 1.8rem 0 3rem; } .intro, .bar { padding: 0 1.25rem; } .lead { font-size: 1rem; }
+    .pager { width: 100%; justify-content: space-between; }
+    .chapters { flex-basis: 100%; order: 3; gap: 0.2rem 1.1rem; } .acts { width: 100%; order: 2; } .acts .btn { flex: 1; min-height: 44px; } .chapters a { padding: 0.6rem 0; } .strip { padding-left: 1.25rem; padding-right: 1.25rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .leaf { transition: none; } }
+
+  footer {
+    padding: 1.4rem clamp(1.5rem, 4vw, 3.5rem); border-top: 1px solid rgba(255,255,255,0.10);
+    font-family: "Geist Mono", monospace; font-size: 0.72rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: #a51c30;
+  }
+  @media (max-width: 560px) { header { padding: 1.1rem 1.25rem; } .brand { display: none; } }
+
+  /* North-arrow cursor (after the arrow in the ES logo): solid black in neutral areas,
+     glowing white over anything clickable. Hotspot = arrow tip. */
+  :root {
+    --cur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='%230a0a0b' stroke='%23ffffff' stroke-opacity='0.85' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E") 16 3, auto;
+    --cur-hot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.05' stroke-width='6.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='5.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.12' stroke-width='4.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.18' stroke-width='3.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.3' stroke-width='2.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='%23ffffff' stroke='%231c1c20' stroke-opacity='0.6' stroke-width='0.8' stroke-linejoin='round'/%3E%3C/svg%3E") 16 3, pointer;
+  }
+  html, body { cursor: var(--cur); }
+  a, button, [role="button"], [data-lightbox], .card, .shot, .project, label, summary { cursor: var(--cur-hot); }
+  input, textarea, select { cursor: auto; }
+</style>
+</head>
+<body>
+  <header>
+    <a class="back" href="../portfolio.html">&larr; Back to portfolio</a>
+    <span class="brand">Erick Sabando &middot; Architectural Designer</span>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <div class="eyebrow">[ The full book &middot; 2026 ]</div>
+        <h1>Portfolio</h1>
+      </div>
+      <p class="lead">Architecture, real-time visualization and drawings in 44 pages. Flip through it here, or take the PDF with you.</p>
+    </div>
+
+    <section class="book" id="book" aria-label="Portfolio pages">
+      <div class="stage" id="stage">
+        <div class="spread" id="spread" aria-live="polite"></div>
+      </div>
+      <div class="bar">
+        <div class="pager">
+          <button class="turn prev" id="prev" type="button" aria-label="Previous pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+          <div class="count" id="count"></div>
+          <button class="turn next" id="next" type="button" aria-label="Next pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+        </div>
+        <nav class="chapters" id="chapters" aria-label="Projects in the portfolio"></nav>
+        <div class="acts">
+          <button class="btn" id="full" type="button" hidden>Full screen</button>
+          <a class="btn red" href="../Erick_Sabando_Portfolio.pdf?v=2026-12-22" target="_blank" rel="noopener">PDF &middot; 22 MB</a>
+        </div>
+      </div>
+      <div class="strip" id="strip" aria-label="All pages"></div>
+      <noscript><p class="lead" style="padding:1rem">The page viewer needs JavaScript. The <a href="../Erick_Sabando_Portfolio.pdf" style="color:#fff">PDF</a> works without it.</p></noscript>
+    </section>
+  </main>
+  <footer>&copy; 2026 - Erick Sabando</footer>
+<script>
+(function () {
+  var N = 44, ALT = ["Cover: Portfolio, Erick Sabando, architectural designer and visualization artist", "Contents", "Curriculum vitae", "Selected works", "Logo", "Serpentine Hall, title page: the crater at dusk with a rainbow and the light beam", "Serpentine Hall: site context and description", "Serpentine Hall from the air, with the lower floor plans", "Serpentine Hall from the air, with the upper floor plans", "Serpentine Hall: sectional axonometric with every level named", "Serpentine Hall: the physical model", "Echo Basin Interactive: introduction and exploded axonometric", "Echo Basin Interactive: the experience menu", "Echo Basin Interactive: time and weather control", "Gondola, drone transit system: cabin and airframe schematic", "Structures of Echo Basin: every team's building", "Serpentine Hall: technical views and floor plans", "Lucky6 towers at night, with a link to the interactive", "Logo", "Yavapai-Apache Cultural Center, title page", "Yavapai-Apache Cultural Center: interiors and the tower at sunset", "Yavapai-Apache Cultural Center: ground floor plan and sections", "Yavapai-Apache Cultural Center: the physical model", "Gugulethu Kindergarten, title page with exploded axonometric", "Gugulethu Kindergarten: the entrance", "Gugulethu Kindergarten: courtyard garden, floor plan and aerial view", "Gugulethu Kindergarten: play deck and north elevation", "Gugulethu Kindergarten: courtyard and west section, left half", "Gugulethu Kindergarten: courtyard and west section, right half", "Gugulethu Kindergarten: the physical model", "Logo", "Moonlight Library, title page", "Moonlight Library: site plan and floor plans", "Moonlight Library: elevation and section", "Moonlight Library: elevation and section", "Moonlight Library: exploded axonometric and lakeside view", "Moonlight Library: the physical model", "Concept massing studies in Rhino", "Concept massing studies in Rhino", "Drawings and sketches, title page", "Sketches worked out by hand", "Contact: let's build something", "Logo", "Back cover"], CH = [[1, "Cover"], [2, "Contents and CV"], [6, "Serpentine Hall"], [12, "Echo Basin"], [20, "Yavapai-Apache Cultural Center"], [24, "Gugulethu Kindergarten"], [32, "Moonlight Library"], [38, "Concept massing"], [40, "Drawings and sketches"]], LINKS = {"3": [[67.44, 61.27, 27.93, 2.47, "mailto:emsabandocastro@gmail.com", "Email"]], "18": [[42.29, 43.8, 15.38, 12.38, "interactive-arch-viz.html", "Interactive Arch Viz"]], "42": [[17.36, 56.79, 20.92, 2.47, "mailto:emsabandocastro@gmail.com", "Email"], [17.36, 66.67, 27.28, 2.47, "https://linkedin.com/in/erick-sabando-56768092", "LinkedIn"]]};
+  var $ = function (i) { return document.getElementById(i); }, book = $('book'), box = $('spread'), strip = $('strip'), at = 1, leaf = null, V = '?v=2026-12-22';
+  var wide = matchMedia('(min-width: 900px) and (min-aspect-ratio: 11/10)'), two = wide.matches;
+  function src(n, small) { return 'full-portfolio/' + (n < 10 ? '0' : '') + n + (small ? '-s' : '') + '.webp' + V; }
+  function left(n) { return n <= 1 ? 1 : n - n % 2; }                       // the left page of the spread a page is on
+  function pages(n) { if (!two) return [n]; n = left(n); return n === 1 || n === N ? [n] : [n, n + 1]; }
+  function page(n) {
+    var p = document.createElement('div'), i = new Image(); p.className = 'pg'; p.style.backgroundImage = 'url(' + src(n, true) + ')'; i.decoding = 'async'; i.width = 1800; i.height = 1350; i.alt = 'Page ' + n + '. ' + ALT[n - 1]; i.draggable = false; i.src = src(n); p.appendChild(i);
+    (LINKS[n] || []).forEach(function (l) { var a = document.createElement('a'); a.href = l[4]; a.setAttribute('aria-label', l[5]); a.style.cssText = 'left:' + l[0] + '%;top:' + l[1] + '%;width:' + l[2] + '%;height:' + l[3] + '%'; if (/^http/.test(l[4])) { a.target = '_blank'; a.rel = 'noopener'; } p.appendChild(a); });
+    return p;
+  }
+  function show(n, dir) {
+    n = Math.max(1, Math.min(N, n)); if (two) n = left(n); at = n; var P = pages(n), old = leaf, l = document.createElement('div'); l.className = 'leaf' + (dir ? dir > 0 ? ' from-r' : ' from-l' : ''); P.forEach(function (k) { l.appendChild(page(k)); }); box.appendChild(l); leaf = l;
+    if (dir) { l.offsetWidth; l.className = 'leaf'; } if (old) { old.classList.add('gone'); setTimeout(function () { old.remove(); }, 380); }
+    var last = P[P.length - 1]; $('count').textContent = (P.length > 1 ? 'Pages ' + n + ' and ' + last : 'Page ' + n) + ' / ' + N; $('prev').disabled = n === 1; $('next').disabled = last === N;
+    var c = CH.filter(function (k) { return k[0] <= last; }).pop(); [].forEach.call($('chapters').children, function (a) { if (+a.dataset.p === c[0]) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    [].forEach.call(strip.children, function (b) { var on = +b.dataset.p === left(n); if (on) { b.setAttribute('aria-current', 'true'); strip.scrollTo({ left: b.offsetLeft - strip.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2, behavior: dir ? 'smooth' : 'auto' }); } else b.removeAttribute('aria-current'); });
+    try { history.replaceState(null, '', n === 1 ? location.pathname : '#p' + n); } catch (_) {}
+    clearTimeout(show.t); show.t = setTimeout(function () { [last + 1, last + 2, n - 1, n - 2].slice(0, two ? 4 : 2).forEach(function (k) { if (k > 0 && k <= N) new Image().src = src(k); }); }, 250);       // the neighbours, so turning is instant
+  }
+  function turn(d) { var P = pages(at), n = d > 0 ? P[P.length - 1] + 1 : at - 1; if (n >= 1 && n <= N) show(n, d); }
+  CH.forEach(function (c) { var a = document.createElement('a'); a.href = '#p' + c[0]; a.dataset.p = c[0]; a.textContent = c[1]; a.onclick = function (e) { e.preventDefault(); if (c[0] !== at) show(c[0], c[0] > at ? 1 : -1); }; $('chapters').appendChild(a); });
+  for (var n = 1; n <= N; n = n === 1 ? 2 : n + 2) (function (n) { var b = document.createElement('button'), P = n === 1 || n === N ? [n] : [n, n + 1]; b.type = 'button'; b.dataset.p = n; b.setAttribute('aria-label', 'Page ' + P.join(' and ') + '. ' + P.map(function (k) { return ALT[k - 1]; }).join('. ')); P.forEach(function (k) { var i = new Image(); i.loading = 'lazy'; i.width = 80; i.height = 60; i.alt = ''; i.src = src(k, true); b.appendChild(i); }); b.onclick = function () { if (left(at) !== n) show(n, n > at ? 1 : -1); }; strip.appendChild(b); })(n);
+  $('prev').onclick = function () { turn(-1); }; $('next').onclick = function () { turn(1); };
+  addEventListener('keydown', function (e) { if (e.ctrlKey || e.metaKey || e.altKey) return; var k = e.key; if (k === 'ArrowRight' || k === 'PageDown') { e.preventDefault(); turn(1); } else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); turn(-1); } else if (k === 'Home') { e.preventDefault(); show(1, -1); } else if (k === 'End') { e.preventDefault(); show(N, 1); } });
+  box.addEventListener('click', function (e) { if (e.target.closest('a') || (e.pointerType && e.pointerType !== 'mouse')) return; var r = box.getBoundingClientRect(); turn(e.clientX > r.left + r.width / 2 ? 1 : -1); });      // with a mouse, the right half turns on, the left half back
+  var x0 = null, y0 = 0; $('stage').addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 && (!window.visualViewport || visualViewport.scale < 1.05) ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
+  $('stage').addEventListener('touchend', function (e) { if (x0 === null) return; var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) turn(dx < 0 ? 1 : -1); }, { passive: true });
+  if (book.requestFullscreen) { var f = $('full'); f.hidden = false; f.onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else book.requestFullscreen().catch(function () {}); }; document.addEventListener('fullscreenchange', function () { f.textContent = document.fullscreenElement ? 'Close full screen' : 'Full screen'; }); }
+  function fit() { var w = wide.matches; if (w !== two || !leaf) { two = w; book.classList.toggle('one', !two); if (leaf) { box.textContent = ''; leaf = null; } show(at); } }
+  var h = /^#p(\d+)$/.exec(location.hash); at = h ? Math.max(1, Math.min(N, +h[1])) : 1; book.classList.toggle('one', !two); show(at); wide.addEventListener ? wide.addEventListener('change', fit) : wide.addListener(fit);
+  addEventListener('hashchange', function () { var h = /^#p(\d+)$/.exec(location.hash); if (h && +h[1] !== at) show(+h[1], +h[1] > at ? 1 : -1); });
+})();
+</script>
+<script>
+/* "Back to portfolio": use history.back() only when we came from the main page
+   (restores its scroll position); otherwise follow the plain href. Kept out of
+   an inline onclick because Netlify's Pretty URLs post-processing mangles
+   quotes inside rewritten attributes. */
+(function () {
+  var b = document.querySelector('a.back');
+  if (!b) return;
+  b.addEventListener('click', function (e) {
+    try {
+      var r = new URL(document.referrer);
+      if (r.origin === location.origin &&
+          (r.pathname === '/' || r.pathname.indexOf('portfolio') > -1)) {
+        e.preventDefault();
+        history.back();
+      }
+    } catch (_) {}
+  });
+})();
+</script>
+</body>
+</html>

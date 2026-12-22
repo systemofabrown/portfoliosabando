@@ -92,6 +92,7 @@
   .note { margin-top: 0.9rem; font-family: "Geist Mono", monospace; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(242,242,245,0.45); line-height: 1.7; }
   .team { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.10); font-size: 0.85rem; color: rgba(242,242,245,0.55); line-height: 1.6; }
   @media (max-width: 860px) { .feature { grid-template-columns: minmax(0, 1fr); } }
+  .feature + .feature { padding-top: clamp(2.6rem, 6vw, 4rem); border-top: 1px solid rgba(255,255,255,0.10); }
 
   footer {
     padding: 1.4rem clamp(1.5rem, 4vw, 3.5rem); border-top: 1px solid rgba(255,255,255,0.10);
@@ -125,11 +126,31 @@
   <main>
     <div class="eyebrow">[ Selected Work &middot; Interactive ]</div>
     <h1>Interactive Arch Viz</h1>
-    <p class="lead">Architecture you can explore in the browser: film walkthroughs that hand off to live 3D models, built to run on any computer with nothing to install.</p>
+    <p class="lead">Architecture you can explore in the browser: a whole town in real time, film walkthroughs and live 3D models, with nothing to install.</p>
+
+    <section class="feature" aria-labelledby="echo-title">
+      <a class="feature-visual" href="echo-basin/index.html" target="_blank" rel="noopener">
+        <img src="interactive-thumb-echo-basin.jpg" width="1600" height="1000" alt="Echo Basin at dusk: a light beam over the crater, a rainbow, and Serpentine Hall lit on the slope" />
+        <span class="play">Launch &#8599;</span>
+      </a>
+      <div>
+        <div class="feature-meta">ARC 401 &middot; Studio Eagle Bull</div>
+        <h2 id="echo-title">Echo Basin Interactive</h2>
+        <p>Echo Basin is a futuristic town set in a volcanic landscape, modeled on the real terrain of Sunset Crater, Arizona. Each ARC 401 team designed one civic building. I built the town in Unreal Engine 5 so all of them can be explored in one place, then converted it to run in the browser.</p>
+        <ul>
+          <li>Fly over the basin and into every team's building, and change the time and weather as you go</li>
+          <li>Walk Serpentine Hall in first or third person, ride the gondolas, or take off as a drone or a hawk</li>
+          <li>Open live floor plans, sections and an exploded axonometric of the hall</li>
+        </ul>
+        <a class="launch" href="echo-basin/index.html" target="_blank" rel="noopener">Launch Echo Basin <span>&#8599;</span></a>
+        <div class="note">Opens in a new tab &middot; Works on phones, best on a computer &middot; About 13 MB to start</div>
+        <div class="team">Serpentine Hall by Lopez + Associates: Liselle Lopez, Nick Zalle, Adelyne Bledsoe-Hartshorn, Nolan Hegnes and Erick Sabando. Other buildings by the ARC 401 teams CZR, Diversity, Lucky6, MNM and 828.</div>
+      </div>
+    </section>
 
     <section class="feature" aria-labelledby="numkena-title">
       <a class="feature-visual" href="numkena/index.html" target="_blank" rel="noopener">
-        <img src="interactive-thumb.jpg" width="1600" height="1000" alt="Torch-lit stone medallion from the Yavapai-Apache Cultural Center presentation" />
+        <img src="interactive-thumb.jpg" width="1600" height="1000" alt="Torch-lit stone medallion from the Yavapai-Apache Cultural Center presentation" loading="lazy" />
         <span class="play">Launch &#8599;</span>
       </a>
       <div>
