@@ -859,7 +859,7 @@
   }
   .about-portrait {
     aspect-ratio: 4/5;
-    background: var(--bg-elev);
+    background: #1d1d1f;   /* solid, so the hero's clouds don't show through the photo */
     border: 1px solid var(--line-strong);
     border-radius: 0;
     position: relative;
@@ -1652,7 +1652,7 @@
 <div class="sheet-frame" aria-hidden="true"></div>
 
 <!-- Full-page cinematic backdrop: the Anomaly Roof model scrubs across the whole scroll -->
-<canvas id="heroCompass" width="1500" height="1080" aria-label="Anomaly Roof house model assembling as you scroll"></canvas>
+<canvas id="heroCompass" width="1500" height="1080" aria-label="The two Anomaly Roof buildings, with teachers and kids around them, turning, cut into sections and lifting apart by layer as you scroll"></canvas>
 <div class="fx-vignette" aria-hidden="true"></div>
 <div class="fx-grain" aria-hidden="true"></div>
 <canvas id="fxParticles" aria-hidden="true"></canvas>
@@ -2170,9 +2170,10 @@
   });
 
   /* ==========================================================
-     HERO - scroll-scrubbed frame sequence. As you descend, the
-     Anomaly Roof house model assembles (frames/hero/*), eased and
-     squash-free per the Blender animation.
+     HERO - scroll-scrubbed frame sequence (frames/hero_v2/*, from
+     "Hero Page animation v2.blend"). As you descend, the two Anomaly
+     Roof buildings turn, are cut into two sections, lift apart by
+     layer and settle again. The previous sequence is in frames/hero.
      Falls back to a single static frame for prefers-reduced-motion.
      ========================================================== */
   const compass = (() => {
@@ -2184,8 +2185,8 @@
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
       && !new URLSearchParams(location.search).has('forcemotion');
 
-    const FRAME_COUNT = 125;
-    const framePath = (i) => `frames/hero/frame_${String(i).padStart(4, '0')}.jpg`;
+    const FRAME_COUNT = 160;
+    const framePath = (i) => `frames/hero_v2/frame_${String(i).padStart(4, '0')}.webp`;
 
     // Load first 15 frames immediately for instant scrub response, batch-load the rest
     const frames = [];
