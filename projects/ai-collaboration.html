@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Collaboration - Erick Sabando</title>
+<meta name="description" content="Work made together with AI, and who did what. Serpentine Hall as a full Revit model with 86 drawing sheets, made by Claude and directed by Erick Sabando." />
+<link rel="icon" href="../favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse 120% 90% at 50% -10%, #2a2a2f, #121214 72%);
+    color: #f2f2f5;
+    font-family: "Archivo", system-ui, sans-serif;
+    display: flex; flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.6rem clamp(1.5rem, 4vw, 3.5rem);
+    border-bottom: 1px solid rgba(255,255,255,0.10);
+  }
+  .back {
+    font-family: "Geist Mono", monospace; font-size: 0.76rem; text-transform: uppercase;
+    letter-spacing: 0.18em; color: #a51c30; text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease; display: inline-block;
+  }
+  .back:hover { color: #fff; transform: translateX(-3px); }
+  .brand {
+    font-family: "Geist Mono", monospace; font-size: 0.74rem; letter-spacing: 0.16em;
+    text-transform: uppercase; color: rgba(242,242,245,0.6);
+  }
+  main {
+    flex: 1; display: flex; flex-direction: column; justify-content: flex-start;
+    padding: clamp(3rem, 7vw, 5rem) clamp(1.5rem, 4vw, 3.5rem) 7rem; width: 100%; max-width: 1200px;
+  }
+  .eyebrow {
+    font-family: "Geist Mono", monospace; color: #a51c30; text-transform: uppercase;
+    letter-spacing: 0.22em; font-size: 0.8rem; margin-bottom: 1rem;
+  }
+  h1 {
+    font-family: "Anton", "Impact", sans-serif; text-transform: uppercase;
+    font-size: clamp(3rem, 13vw, 9rem); line-height: 0.9; letter-spacing: 0.02em;
+  }
+  .lead {
+    margin-top: 1.6rem; max-width: 56ch; color: rgba(242,242,245,0.72);
+    font-size: 1.12rem; line-height: 1.65;
+  }
+  .meta { font-family: "Geist Mono", monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.16em; color: rgba(242,242,245,0.55); }
+  .project-head { margin-top: clamp(2.6rem, 6vw, 4rem); padding-top: clamp(2rem, 4vw, 2.8rem); border-top: 1px solid rgba(255,255,255,0.10); }
+  h2 { font-family: "Anton", "Impact", sans-serif; text-transform: uppercase; font-weight: 400; font-size: clamp(2rem, 4.6vw, 3.3rem); line-height: 1; letter-spacing: 0.02em; }
+  .project-head h2 { margin-top: 0.8rem; }
+  .text { margin-top: 1rem; max-width: 64ch; color: rgba(242,242,245,0.72); font-size: 1.02rem; line-height: 1.65; }
+
+  /* the model, step by step */
+  .build { margin-top: 2.2rem; display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); gap: 1.4rem; align-items: stretch; }
+  .steps { display: flex; flex-direction: column; }
+  .steps button { all: unset; flex: 1; box-sizing: border-box; display: flex; align-items: center; gap: 0.8rem; min-height: 2.75rem; padding: 0.35rem 0.4rem 0.35rem 0.9rem;
+    font-size: 0.97rem; font-weight: 500; color: rgba(242,242,245,0.58); border-left: 2px solid rgba(255,255,255,0.12); transition: color 0.25s ease, border-color 0.25s ease; }
+  .steps .n { font-family: "Geist Mono", monospace; font-size: 0.72rem; color: rgba(242,242,245,0.4); }
+  .steps button:hover { color: #fff; }
+  .steps button[aria-selected="true"] { color: #fff; border-left-color: #a51c30; }
+  .steps button[aria-selected="true"] .n { color: #fff; }
+  .steps button:focus-visible, .play:focus-visible, .shot:focus-visible { outline: 2px solid #a51c30; outline-offset: 3px; }
+  .stage { position: relative; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: #151518; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 16px 44px rgba(0,0,0,0.45); }
+  .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.7s ease; }
+  .stage img.on { opacity: 1; }
+  .play { position: absolute; left: 1rem; bottom: 1rem; font-family: "Geist Mono", monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.16em; color: #fff;
+    padding: 0.7rem 1.1rem; border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; background: rgba(14,14,17,0.6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background 0.3s ease; }
+  .play:hover { background: #a51c30; }
+  .step-text { grid-column: 2; min-height: 3.2em; color: rgba(242,242,245,0.8); font-size: 1rem; line-height: 1.6; margin-top: -0.4rem; }
+
+  /* who did what */
+  .block { margin-top: clamp(3.2rem, 7vw, 5rem); }
+  .who { margin-top: 1.8rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.6rem, 4vw, 3rem); }
+  .who h3 { font-family: "Anton", "Impact", sans-serif; text-transform: uppercase; font-weight: 400; font-size: 1.5rem; letter-spacing: 0.03em; padding-bottom: 0.8rem; border-bottom: 1px solid rgba(255,255,255,0.16); }
+  .who h3 span { display: block; margin-top: 0.4rem; font-family: "Geist Mono", monospace; font-size: 0.7rem; letter-spacing: 0.16em; color: rgba(242,242,245,0.55); }
+  .who ul { list-style: none; margin-top: 1rem; display: grid; gap: 0.7rem; }
+  .who li { position: relative; padding-left: 1.2rem; color: rgba(242,242,245,0.8); line-height: 1.55; }
+  .who li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 0.6rem; height: 1px; background: #a51c30; }
+
+  /* before and after */
+  .fix { margin-top: 2rem; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(1.4rem, 3.5vw, 2.6rem); align-items: center; }
+  .fix + .fix { margin-top: 2.8rem; }
+  .fix h3 { font-family: "Anton", "Impact", sans-serif; text-transform: uppercase; font-weight: 400; font-size: clamp(1.4rem, 2.6vw, 1.9rem); letter-spacing: 0.03em; line-height: 1.05; }
+  .fix p { margin-top: 0.8rem; color: rgba(242,242,245,0.72); line-height: 1.65; }
+  .cmp { position: relative; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: #f4f2ee; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 16px 44px rgba(0,0,0,0.45); }
+  .cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cmp .was { clip-path: inset(0 calc(100% - var(--p)) 0 0); }
+  .cmp .bar { position: absolute; top: 0; bottom: 0; left: var(--p); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 12px rgba(0,0,0,0.5); pointer-events: none; }
+  .cmp .bar::after { content: "\2194"; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: #fff; color: #121214; font-size: 1.25rem; line-height: 44px; text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,0.4); }
+  .cmp input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  .cmp:focus-within { outline: 2px solid #a51c30; outline-offset: 3px; }
+  .tag { position: absolute; top: 0.9rem; font-family: "Geist Mono", monospace; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.16em; color: #fff; padding: 0.4rem 0.75rem; border-radius: 999px; background: rgba(14,14,17,0.72); }
+  .tag.l { left: 0.9rem; } .tag.r { right: 0.9rem; }
+
+  /* the drawings */
+  .sheets { margin-top: 1.8rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1.4rem; }
+  .shot { all: unset; display: block; }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 8px; background: #fff; transition: transform 0.35s ease; }
+  .shot:hover img { transform: translateY(-3px); }
+  .shot span { display: block; margin-top: 0.7rem; font-size: 0.95rem; color: rgba(242,242,245,0.8); }
+  .launch { display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 2rem; font-family: "Geist Mono", monospace; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.18em;
+    color: #fff; text-decoration: none; background: #a51c30; padding: 0.95rem 1.4rem; border-radius: 999px; transition: background 0.3s ease, transform 0.3s ease; }
+  .launch:hover { background: #c4243b; transform: translateY(-2px); }
+  .note { margin-top: 1rem; font-size: 0.92rem; color: rgba(242,242,245,0.55); line-height: 1.65; max-width: 72ch; }
+  .credits { margin-top: clamp(3rem, 6vw, 4rem); padding-top: 1.4rem; border-top: 1px solid rgba(255,255,255,0.10); font-size: 0.9rem; color: rgba(242,242,245,0.6); line-height: 1.7; max-width: 78ch; }
+
+  .box { position: fixed; inset: 0; z-index: 1000; display: none; background: rgba(10,10,12,0.96); overflow: auto; padding: 4.2rem 1rem 2rem; }
+  .box.open { display: block; }
+  .box img { display: block; margin: 0 auto; width: min(1500px, 100%); height: auto; background: #fff; border-radius: 4px; }
+  .box.zoom img { width: 3000px; max-width: none; margin: 0; }
+  .box button { all: unset; position: fixed; top: 1rem; right: 1.2rem; width: 44px; height: 44px; line-height: 44px; text-align: center; font-size: 1.6rem; color: #fff; border-radius: 50%; background: rgba(255,255,255,0.14); }
+  .box button:hover, .box button:focus-visible { background: rgba(255,255,255,0.28); }
+
+  @media (max-width: 860px) {
+    .build { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+    .stage { order: 1; }
+    .step-text { order: 2; grid-column: 1; margin-top: 0.2rem; }
+    .steps { order: 3; flex-direction: row; overflow-x: auto; gap: 0.5rem; margin: 0 -1.25rem; padding: 0.2rem 1.25rem 0.6rem; scrollbar-width: none; }
+    .steps::-webkit-scrollbar { display: none; }
+    .steps button { flex: 0 0 auto; border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 0.35rem 1rem; white-space: nowrap; }
+    .steps button[aria-selected="true"] { border-color: #a51c30; background: #a51c30; }
+    .fix, .who { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) { .play { left: 0.7rem; bottom: 0.7rem; padding: 0.65rem 0.95rem; } .launch { width: 100%; justify-content: center; } }
+  @media (prefers-reduced-motion: reduce) { .stage img, .shot img, .launch { transition: none; } }
+
+  footer {
+    padding: 1.4rem clamp(1.5rem, 4vw, 3.5rem); border-top: 1px solid rgba(255,255,255,0.10);
+    font-family: "Geist Mono", monospace; font-size: 0.72rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: #a51c30;
+  }
+  /* mobile-subpage */
+  @media (max-width: 560px) {
+    header { padding: 1.1rem 1.25rem; }
+    .brand { display: none; }
+    main { padding-left: 1.25rem; padding-right: 1.25rem; }
+  }
+
+  /* North-arrow cursor (after the arrow in the ES logo): solid black in neutral areas,
+     glowing white over anything clickable. Hotspot = arrow tip. */
+  :root {
+    --cur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='%230a0a0b' stroke='%23ffffff' stroke-opacity='0.85' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E") 16 3, auto;
+    --cur-hot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.05' stroke-width='6.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='5.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.12' stroke-width='4.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.18' stroke-width='3.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.3' stroke-width='2.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='%23ffffff' stroke='%231c1c20' stroke-opacity='0.6' stroke-width='0.8' stroke-linejoin='round'/%3E%3C/svg%3E") 16 3, pointer;
+  }
+  html, body { cursor: var(--cur); }
+  a, button, [role="button"], [data-lightbox], .card, .shot, .project, label, summary { cursor: var(--cur-hot); }
+  input, textarea, select { cursor: auto; }
+  .cmp input[type="range"] { cursor: ew-resize; }
+</style>
+</head>
+<body>
+  <header>
+    <a class="back" href="../portfolio.html">&larr; Back to portfolio</a>
+    <span class="brand">Erick Sabando &middot; Arch &middot; Designer &middot; Drafter &middot; Visualization Artist</span>
+  </header>
+  <main>
+    <div class="eyebrow">[ Selected Work &middot; Made with AI ]</div>
+    <h1>AI Collaboration</h1>
+    <p class="lead">Work that AI made and I directed. I set the brief, check what comes back and send it round again. Every project here says who did what.</p>
+
+    <section class="project-head" aria-labelledby="hall">
+      <div class="meta">Echo Basin &middot; ARC 401 &middot; Revit 2027 &middot; Made by Claude</div>
+      <h2 id="hall">Serpentine Hall, from Rhino to Revit</h2>
+      <p class="text">Our studio team designed the hall in Rhino. I handed that model to Claude, the AI made by Anthropic, and asked for a Revit model with everything a construction company would need to build it. This is what came back, one step at a time.</p>
+
+      <div class="build">
+        <div class="steps" role="tablist" aria-label="Build steps">
+          <button type="button" role="tab" id="st0" aria-selected="true" aria-controls="stage" tabindex="0" data-i="0"><span class="n">1</span>Shell</button>
+          <button type="button" role="tab" id="st1" aria-selected="false" aria-controls="stage" tabindex="-1" data-i="1"><span class="n">2</span>Structure</button>
+          <button type="button" role="tab" id="st2" aria-selected="false" aria-controls="stage" tabindex="-1" data-i="2"><span class="n">3</span>Rooms</button>
+          <button type="button" role="tab" id="st3" aria-selected="false" aria-controls="stage" tabindex="-1" data-i="3"><span class="n">4</span>Site</button>
+          <button type="button" role="tab" id="st4" aria-selected="false" aria-controls="stage" tabindex="-1" data-i="4"><span class="n">5</span>Heating and cooling</button>
+          <button type="button" role="tab" id="st5" aria-selected="false" aria-controls="stage" tabindex="-1" data-i="5"><span class="n">6</span>Plumbing</button>
+          <button type="button" role="tab" id="st6" aria-selected="false" aria-controls="stage" tabindex="-1" data-i="6"><span class="n">7</span>Fire protection</button>
+          <button type="button" role="tab" id="st7" aria-selected="false" aria-controls="stage" tabindex="-1" data-i="7"><span class="n">8</span>Power and lighting</button>
+          <button type="button" role="tab" id="st8" aria-selected="false" aria-controls="stage" tabindex="-1" data-i="8"><span class="n">9</span>Everything together</button>
+        </div>
+        <div class="stage" id="stage" role="tabpanel" aria-labelledby="st0">
+          <img src="ai-collaboration/step-1.webp" width="2400" height="1500" alt="Serpentine Hall in Revit, step 1: Shell" class=on />
+          <img data-src="ai-collaboration/step-2.webp" width="2400" height="1500" alt="Serpentine Hall in Revit, step 2: Structure" />
+          <img data-src="ai-collaboration/step-3.webp" width="2400" height="1500" alt="Serpentine Hall in Revit, step 3: Rooms" />
+          <img data-src="ai-collaboration/step-4.webp" width="2400" height="1500" alt="Serpentine Hall in Revit, step 4: Site" />
+          <img data-src="ai-collaboration/step-5.webp" width="2400" height="1500" alt="Serpentine Hall in Revit, step 5: Heating and cooling" />
+          <img data-src="ai-collaboration/step-6.webp" width="2400" height="1500" alt="Serpentine Hall in Revit, step 6: Plumbing" />
+          <img data-src="ai-collaboration/step-7.webp" width="2400" height="1500" alt="Serpentine Hall in Revit, step 7: Fire protection" />
+          <img data-src="ai-collaboration/step-8.webp" width="2400" height="1500" alt="Serpentine Hall in Revit, step 8: Power and lighting" />
+          <img data-src="ai-collaboration/step-9.webp" width="2400" height="1500" alt="Serpentine Hall in Revit, step 9: Everything together" />
+          <button type="button" class="play" id="play">Play the build</button>
+        </div>
+        <p class="step-text" id="stepText" aria-live="polite">Walls, floors, roofs, stairs and glass, set out from the Rhino model.</p>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="who">
+      <h2 id="who">Who did what</h2>
+      <div class="who">
+        <div>
+          <h3>Erick <span>Design, direction, review</span></h3>
+          <ul>
+            <li>Designed the hall in Rhino with the studio team</li>
+            <li>Wrote the brief and decided what to try next</li>
+            <li>Walked through the model in Revit and marked what was wrong</li>
+            <li>Started the terrace ledges that solved the crowding by the stairs</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Claude <span>Model, engineering, drawings</span></h3>
+          <ul>
+            <li>Rebuilt the hall in Revit, from the walls to the pipe fittings</li>
+            <li>Laid out the structure, heating and cooling, plumbing, fire protection and power</li>
+            <li>Checked it against the 2024 building code and searched it for collisions</li>
+            <li>Drew the 86 sheets</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="back">
+      <h2 id="back">What I sent back</h2>
+      <p class="text">Two of the corrections from my reviews. Drag the line to compare.</p>
+      <div class="fix">
+        <div class="cmp" style="--p:50%">
+          <img src="ai-collaboration/terrace-after.webp" width="1600" height="1000" loading="lazy" alt="The amphitheater terrace after the correction" />
+          <img class="was" src="ai-collaboration/terrace-before.webp" width="1600" height="1000" loading="lazy" alt="The amphitheater terrace before the correction" />
+          <span class="tag l">Before</span><span class="tag r">After</span><i class="bar" aria-hidden="true"></i>
+          <input type="range" min="0" max="100" value="50" aria-label="The amphitheater terrace: slide between before and after" />
+        </div>
+        <div class="fix-text"><h3>Room to move on the terrace</h3><p>Columns stood in the seating and right at the top of the stairs, and two spots were too tight to walk through. I started a ledge that reaches out over the seats. Claude made it wider, let the stairs come up through it, and moved the columns out of the way.</p></div>
+      </div>
+      <div class="fix">
+        <div class="cmp" style="--p:50%">
+          <img src="ai-collaboration/rooms-after.webp" width="1600" height="1000" loading="lazy" alt="Floor plan after the correction" />
+          <img class="was" src="ai-collaboration/rooms-before.webp" width="1600" height="1000" loading="lazy" alt="Floor plan before the correction" />
+          <span class="tag l">Before</span><span class="tag r">After</span><i class="bar" aria-hidden="true"></i>
+          <input type="range" min="0" max="100" value="50" aria-label="Floor plan: slide between before and after" />
+        </div>
+        <div class="fix-text"><h3>Furniture with a reason</h3><p>The chairs faced the wrong way and the rooms were crowded. Every room was planned again around what happens in it, with fewer pieces and clear ways to the doors.</p></div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="sheets">
+      <h2 id="sheets">The drawings</h2>
+      <div class="sheets">
+        <button type="button" class="shot" data-full="ai-collaboration/sheet-A-103.webp"><img src="ai-collaboration/sheet-A-103-s.webp" width="700" height="500" loading="lazy" alt="Floor plan, level 2" /><span>Floor plan, level 2</span></button>
+        <button type="button" class="shot" data-full="ai-collaboration/sheet-A-301.webp"><img src="ai-collaboration/sheet-A-301-s.webp" width="700" height="500" loading="lazy" alt="Section through the hall and the amphitheater" /><span>Section through the hall and the amphitheater</span></button>
+        <button type="button" class="shot" data-full="ai-collaboration/sheet-A-201.webp"><img src="ai-collaboration/sheet-A-201-s.webp" width="700" height="500" loading="lazy" alt="Elevations" /><span>Elevations</span></button>
+        <button type="button" class="shot" data-full="ai-collaboration/sheet-A-501.webp"><img src="ai-collaboration/sheet-A-501-s.webp" width="700" height="500" loading="lazy" alt="Wall sections" /><span>Wall sections</span></button>
+        <button type="button" class="shot" data-full="ai-collaboration/sheet-M-401.webp"><img src="ai-collaboration/sheet-M-401-s.webp" width="700" height="500" loading="lazy" alt="Service rooms" /><span>Service rooms</span></button>
+        <button type="button" class="shot" data-full="ai-collaboration/sheet-P-001.webp"><img src="ai-collaboration/sheet-P-001-s.webp" width="700" height="500" loading="lazy" alt="The water loop" /><span>The water loop</span></button>
+      </div>
+      <a class="launch" href="ai-collaboration/serpentine-hall-drawings.pdf" target="_blank" rel="noopener">All 86 sheets, PDF <span>&#8599;</span></a>
+      <p class="note">37 MB. The hall is a studio project on a made-up site and will not be built. No licensed architect or engineer has checked the model or the drawings, so they are not for construction.</p>
+    </section>
+
+    <p class="credits">Serpentine Hall by Lopez + Associates: Liselle Lopez, Nick Zalle, Adelyne Bledsoe-Hartshorn, Nolan Hegnes and Erick Sabando. Revit model, engineering and drawings by Claude (Anthropic), directed by Erick Sabando.</p>
+  </main>
+  <footer>&copy; 2026 - Erick Sabando</footer>
+
+  <div class="box" id="box" role="dialog" aria-modal="true" aria-label="Drawing" hidden><button type="button" aria-label="Close">&times;</button><img src="data:," alt="" /></div>
+<script>
+/* The build steps: one picture per step, all from the same camera. The next one is loaded ahead. */
+(function () {
+  var TEXT = ["Walls, floors, roofs, stairs and glass, set out from the Rhino model.", "66 concrete columns, 142 beams and the footings that carry them.", "61 rooms with their doors, ceilings and furniture, each laid out around how it is used.", "The hillside, the amphitheater with 1,384 seats, and the stage.", "Two heat pumps on 20 ground wells, with fan coils and ducts in every wing.", "Water, drains and storm pipes, and the pump that lifts the waterfall 33 ft back to the roof.", "Sprinklers on every floor, standpipes in both exit stairs and a fire pump.", "The service, a backup generator, 70 circuits, and every light and outlet.", "All the services in one view, checked against the structure and against each other."];
+  var tabs = [].slice.call(document.querySelectorAll('.steps button')), imgs = [].slice.call(document.querySelectorAll('.stage img'));
+  var text = document.getElementById('stepText'), play = document.getElementById('play'), stage = document.getElementById('stage'), now = 0, timer = null;
+  function load(i) { var m = imgs[i]; if (m && m.dataset.src) { m.src = m.dataset.src; delete m.dataset.src; } return m; }
+  function show(i, focus) {
+    var m = load(i); now = i;
+    tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; });
+    stage.setAttribute('aria-labelledby', 'st' + i); text.textContent = TEXT[i];
+    var bar = tabs[i].parentNode; if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: tabs[i].offsetLeft - bar.clientWidth / 2 + tabs[i].offsetWidth / 2, behavior: 'smooth' });
+    if (focus) tabs[i].focus();
+    var on = function () { if (now !== i) return; imgs.forEach(function (q, k) { q.classList.toggle('on', k === i); }); load(i + 1); };
+    if (m.complete && m.naturalWidth) on(); else m.addEventListener('load', on, { once: true });
+  }
+  function stop() { clearInterval(timer); timer = null; play.textContent = 'Play the build'; }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { stop(); show(i); });
+    t.addEventListener('keydown', function (e) {
+      var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return;
+      e.preventDefault(); stop(); show((now + d + tabs.length) % tabs.length, true);
+    });
+  });
+  play.addEventListener('click', function () {
+    if (timer) return stop();
+    play.textContent = 'Pause'; show(now === tabs.length - 1 ? 0 : now + 1);
+    timer = setInterval(function () { var m = imgs[now]; if (!(m.complete && m.naturalWidth)) return; if (now === tabs.length - 1) return stop(); show(now + 1); }, 2200);
+  });
+  load(1);
+})();
+/* Before and after: the line follows the slider. */
+[].forEach.call(document.querySelectorAll('.cmp input'), function (r) { r.addEventListener('input', function () { r.parentNode.style.setProperty('--p', r.value + '%'); }); });
+/* The sheets, large. A click on the drawing zooms in and out. */
+(function () {
+  var box = document.getElementById('box'), img = box.querySelector('img'), x = box.querySelector('button'), from = null;
+  function close() { box.classList.remove('open', 'zoom'); box.hidden = true; document.body.style.overflow = ''; if (from) from.focus(); }
+  [].forEach.call(document.querySelectorAll('.shot'), function (b) {
+    b.addEventListener('click', function () { from = b; img.src = b.dataset.full; img.alt = b.textContent; box.hidden = false; box.classList.add('open'); document.body.style.overflow = 'hidden'; x.focus(); });
+  });
+  x.addEventListener('click', close);
+  img.addEventListener('click', function (e) {
+    var r = img.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height, z = box.classList.toggle('zoom');
+    if (z) { var q = img.getBoundingClientRect(); box.scrollLeft = fx * q.width - innerWidth / 2; box.scrollTop = fy * q.height - innerHeight / 2; }
+  });
+  box.addEventListener('click', function (e) { if (e.target === box) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) close(); });
+})();
+</script>
+<script>
+/* "Back to portfolio": use history.back() only when we came from the main page
+   (restores its scroll position); otherwise follow the plain href. Kept out of
+   an inline onclick because Netlify's Pretty URLs post-processing mangles
+   quotes inside rewritten attributes. */
+(function () {
+  var b = document.querySelector('a.back');
+  if (!b) return;
+  b.addEventListener('click', function (e) {
+    try {
+      var r = new URL(document.referrer);
+      if (r.origin === location.origin &&
+          (r.pathname === '/' || r.pathname.indexOf('portfolio') > -1)) {
+        e.preventDefault();
+        history.back();
+      }
+    } catch (_) {}
+  });
+})();
+</script>
+</body>
+</html>
