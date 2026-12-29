@@ -11,10 +11,15 @@ import { SIZES } from './sizes.js';
 
 const deg = Math.PI / 180, $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], root = document.documentElement;
 const canvas = $('#stage'), at = new URL('../data/', import.meta.url).href, q = new URLSearchParams(location.search);
-const phone = matchMedia('(max-width: 820px), (pointer: coarse)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)').matches && !q.has('live');
+const phone = matchMedia('(max-width: 820px), (pointer: coarse)').matches;
+
+// Many computers have animations switched off for speed, so the model runs there too: the camera only moves when you scroll,
+// and those visitors get a button that stops the rest (people, water, current). The choice is kept in that browser.
+const less = matchMedia('(prefers-reduced-motion: reduce)'), button = $('#motion'); let paused = false; try { paused = less.matches && localStorage.getItem('motion') === 'off'; } catch { /* no storage here */ }
+function motion() { root.classList.toggle('paused', paused); button.hidden = !less.matches && !paused; button.title = paused ? 'Play motion' : 'Pause motion'; button.setAttribute('aria-label', button.title); }
+button.addEventListener('click', () => { paused = !paused; motion(); try { localStorage.setItem('motion', paused ? 'off' : 'on'); } catch { /* no storage here */ } }); less.addEventListener('change', motion); motion();
 
 async function start() {
-  if (calm) throw new Error('reduced motion');
   const gl = new WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
   gl.toneMapping = NoToneMapping; gl.outputColorSpace = LinearSRGBColorSpace; gl.autoClear = false; gl.setPixelRatio(1);
   const small = phone || gl.capabilities.maxTextureSize < 8192 ? '-m' : '';
@@ -64,27 +69,34 @@ async function start() {
     if (name !== shown) { shown = name; root.dataset.now = name; links.forEach((a) => a.toggleAttribute('aria-current', a.dataset.to === name)); root.style.setProperty('--liq', LIQ[name] || '#fff'); }
   }
 
-  let p = read(), last = 0, clock = 0, n = 0;
+  let p = read(), last = 0, clock = 0, awake = 0, n = 0, drawn = '', over = false;
   // sharpness: as many pixels as the screen has, up to about five million, fewer if the graphics card cannot keep up
-  const most = () => Math.min(devicePixelRatio || 1, phone ? 1.5 : 2, Math.sqrt((phone ? 2.2e6 : 5.2e6) / (innerWidth * innerHeight))); let keep = 1, before = 1, sum = 0, count = 0, past = 0, settled = false;
+  const most = () => Math.min(devicePixelRatio || 1, phone ? 1.5 : 2, Math.sqrt((phone ? 2.2e6 : 5.2e6) / (innerWidth * innerHeight))); let keep = 1, before = 1, sum = 0, past = 0, settled = false; const took = [];
   function pace(dt) {
-    if (settled || clock < 1.5) return; sum += dt; if (++count < 60) return; const avg = sum / count; sum = count = 0;
+    if (settled || awake < 1.5) return; sum += dt = Math.min(dt, 3); if (took.push(dt) < 60 && (sum < 3 || took.length < 3)) return; const avg = took.sort((a, b) => a - b)[took.length >> 1]; sum = took.length = 0; // the middle one, so that a hiccup does not count
     if (past && avg > past * .93) { keep = before; settled = true; } // fewer pixels did not help, so take them back
     else if (avg > .024 && keep > .45) { before = keep; past = avg; keep *= .8; } else past = 0;
   }
+  function pictures() { if (over) return; over = true; const c = root.dataset.now, el = c && $(`[data-chapter=${c}]`); root.classList.remove('live'); root.classList.add('pictures'); if (el && c !== 'open' && c !== 'end') el.scrollIntoView(); }
+  document.addEventListener('visibilitychange', () => { last = 0; });
   function tick(now) {
-    requestAnimationFrame(tick); if (document.hidden) { last = now; return; }
-    const dt = Math.min(.1, (now - last) / 1000 || 0); last = now; clock += dt; const to = read(); p += (to - p) * (1 - Math.exp(-dt * 5.5)); if (Math.abs(to - p) < 1e-4) p = to;
-    look.x += (look.tx - look.x) * (1 - Math.exp(-dt * 3)); look.y += (look.ty - look.y) * (1 - Math.exp(-dt * 3));
+    if (over) return; requestAnimationFrame(tick); if (document.hidden) { last = now; return; }
+    const raw = last ? (now - last) / 1000 : 0, dt = Math.min(.1, raw); last = now; awake += raw; if (!paused) clock += dt; const to = read(); p += (to - p) * (1 - Math.exp(-dt * 5.5)); if (Math.abs(to - p) < 1e-4) p = to;
+    look.x += ((paused ? 0 : look.tx) - look.x) * (1 - Math.exp(-dt * 3)); look.y += ((paused ? 0 : look.ty) - look.y) * (1 - Math.exp(-dt * 3));
+    const state = [p, look.x.toFixed(4), look.y.toFixed(4), innerWidth, innerHeight, keep].join(); if (paused && state === drawn) return; drawn = state; // paused and nothing has changed
     if (p > 14.95 && to > 14.95 && n++ % 3) return; // behind the text the model only idles
-    frame(clock, p, innerWidth, innerHeight, most() * keep); pin(p, innerWidth, innerHeight); mark(p); if (p < 14.9) pace(dt);
+    frame(clock, p, innerWidth, innerHeight, most() * keep); pin(p, innerWidth, innerHeight); mark(p); if (p < 14.9 && !paused) pace(raw);
   }
   // everything is made ready once, out of sight, so that no chapter stutters when it first comes up
   await gl.compileAsync(scene, cam).catch(() => {}); const hidden = []; scene.traverse((o) => { if (!o.visible) { hidden.push(o); o.visible = true; } }); post.size(64, 36, phone ? 2 : 4); place(0, 64, 36); gl.setRenderTarget(post.main); gl.clear(); gl.render(scene, cam); hidden.forEach((o) => { o.visible = false; });
   if (q.has('still')) { // for making pictures: stageAt(place in the story, seconds, sharpness)
     window.stageParts = { scene, stage, flow, fx, people, clouds }; root.classList.add('still');
     window.stageAt = (pp, t, ratio = 1) => { frame(t, pp, innerWidth, innerHeight, ratio); pin(pp, innerWidth, innerHeight); mark(pp); }; window.stageAt(0, 1.5);
-  } else { frame(0, p, innerWidth, innerHeight, most()); requestAnimationFrame(tick); }
-  root.classList.add('live'); window.stageReady = true; canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); root.classList.remove('live'); root.classList.add('pictures'); });
+  } else {
+    // a computer without a graphics card needs a tenth of a second and more even for a tiny picture: it gets the still pictures
+    if (!q.has('live')) { const c = gl.getContext(), one = new Uint8Array(4), ms = []; for (let i = 0; i < 3; i++) { const t = performance.now(); frame(0, 3, 320, 180, 1); gl.setRenderTarget(null); c.readPixels(0, 0, 1, 1, c.RGBA, c.UNSIGNED_BYTE, one); ms.push(performance.now() - t); } if (Math.min(...ms) > 120) throw new Error('too slow here, ' + Math.round(Math.min(...ms)) + ' ms'); }
+    frame(0, p, innerWidth, innerHeight, most()); requestAnimationFrame(tick);
+  }
+  root.classList.add('live'); window.stageReady = true; canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); pictures(); });
 }
 start().catch((e) => { console.warn('The live model is off:', e.message); root.classList.add('pictures'); window.stageReady = true; });
