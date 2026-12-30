@@ -84,10 +84,12 @@ async function start() {
     const c = Math.min(END, Math.floor(p + .04)); if (api.home) api.home(Math.floor(p)); if (c !== shown) { shown = c; root.dataset.now = c === 0 ? 'open' : TEXT[c] ? 'end' : 'chapter'; dots.forEach((a) => { const on = +a.dataset.to === c; a.toggleAttribute('aria-current', on); if (on) { const row = a.parentNode; row.scrollTo({ left: a.offsetLeft - (row.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' }); } }); }
   }
   let p = read(), last = 0, clock = 0, awake = 0, n = 0, drawn = '', over = false;
-  const most = () => Math.min(devicePixelRatio || 1, phone ? 1.5 : 2, Math.sqrt((phone ? 2.2e6 : 5.2e6) / (innerWidth * innerHeight))); let keep = 1, before = 1, sum = 0, past = 0, settled = false; const took = [];
-  function pace(dt) { // as many pixels as the screen has, fewer if the graphics card cannot keep up
-    if (settled || awake < 1.5) return; sum += dt = Math.min(dt, 3); if (took.push(dt) < 60 && (sum < 3 || took.length < 3)) return; const avg = took.sort((a, b) => a - b)[took.length >> 1]; sum = took.length = 0;
-    if (past && avg > past * .93) { keep = before; settled = true; } else if (avg > .024 && keep > .45) { before = keep; past = avg; keep *= .8; } else past = 0;
+  const most = () => Math.min(devicePixelRatio || 1, phone ? 1.5 : 2, Math.sqrt((phone ? 2.2e6 : 5.2e6) / (innerWidth * innerHeight))); let keep = 1, before = 1, sum = 0, past = 0, top = 1, calm = 0, raised = -9, good = 0; const took = [];
+  function pace(dt) { // as many pixels as the screen has, fewer while the graphics card cannot keep up, and more again once it can
+    if (awake < 1.5) return; sum += dt = Math.min(dt, 3); if (took.push(dt) < 60 && (sum < 3 || took.length < 3)) return; const avg = took.sort((a, b) => a - b)[took.length >> 1]; sum = took.length = 0;
+    if (past && avg > past * .93) { keep = before; past = 0; calm = awake + 20; return; } // fewer pixels did not help, so something else is slow
+    if (avg > .024 && keep > .45 && awake > calm) { if (awake - raised < 6) top = keep * .8; before = keep; past = avg; keep *= .8; good = 0; return; }
+    past = 0; if (avg < .0185 && keep < top) { if (++good > 3) { good = 0; raised = awake; keep = Math.min(top, keep / .8); } } else good = 0;
   }
   function pictures() { if (over) return; over = true; root.classList.remove('live'); root.classList.add('pictures'); }
   document.addEventListener('visibilitychange', () => { last = 0; });
@@ -96,7 +98,7 @@ async function start() {
     const raw = last ? (now - last) / 1000 : 0, dt = Math.min(.1, raw); last = now; awake += raw; if (!paused) clock += dt; const to = read(); p += (to - p) * (1 - Math.exp(-dt * 5.5)); if (Math.abs(to - p) < 1e-4) p = to;
     { const r = short(innerWidth, innerHeight); room = room === null ? r : room + (r - room) * (1 - Math.exp(-dt * 4)); }
     look.x += ((paused ? 0 : look.tx) - look.x) * (1 - Math.exp(-dt * 3)); look.y += ((paused ? 0 : look.ty) - look.y) * (1 - Math.exp(-dt * 3)); look.a += (look.ta - look.a) * (1 - Math.exp(-dt * (root.classList.contains('turning') ? 14 : 5)));
-    const state = [p, look.x.toFixed(4), look.y.toFixed(4), look.a.toFixed(3), innerWidth, innerHeight, keep].join(); if (paused && state === drawn) return; drawn = state;
+    const state = [p, look.x.toFixed(4), look.y.toFixed(4), look.a.toFixed(3), innerWidth, innerHeight, keep].join(); if ((paused || (cfg.idle && cfg.idle())) && state === drawn) return; drawn = state;
     const c = Math.min(END, Math.floor(p)), a = p - c, b = to - c, deep = TEXT[c] && (c === END ? a > .95 && b > .95 : a > .32 && a < .86 && b > .32 && b < .86); if (deep && n++ % 3) return; // behind the text the stage only idles
     frame(clock, p, innerWidth, innerHeight, most() * keep); mark(p); if (!deep && p < END + .9 && !paused) pace(raw);
   }

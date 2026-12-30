@@ -1,20 +1,23 @@
 import { BufferGeometry, BufferAttribute, Mesh, DataTexture, RGBAFormat } from '../../ai-collaboration/vendor/three.js';
 
 // left pages of the spreads that turn, and the first and last spread of each chapter
-const L = [6, 8, 10, 12, 14, 16, 20, 22, 24, 26, 28, 32, 34, 36, 38, 40], STOP = [[0, 0], [1, 2], [3, 5], [6, 7], [8, 10], [11, 13], [14, 14], [15, 15]], LAST = STOP.length;
+const L = [6, 8, 10, 12, 14, 16, 20, 22, 24, 26, 28, 32, 34, 36, 38, 40], STOP = [[0, 0], [0, 2], [3, 5], [6, 7], [8, 10], [11, 13], [14, 14], [15, 15]], LAST = STOP.length;
 const ease = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }, mix = (a, b, k) => a + (b - a) * k;
 const near = (p) => ease((p - .42) / .62) * (1 - ease((p - LAST + .02) / .6)); // 1 while the open spread fills the window
+let atRest = false; // true while the page pictures lie over the book and nothing moves
 const X = 0, Y = 3.66, W = 10, H = 7.5; let face = -1.2; // where the book stands; face is the front of the pages
+// the spread as large as the window allows, between the menu above and the words below: pixels per meter and the middle of the free room
+const fit = (w, h) => { const tall = w < h, top = tall ? 64 : 78, foot = tall ? Math.max(210, h * .38) : 124, room = h - top - foot; return [Math.min(w * (tall ? 1 : .986) / (2 * W), room / H), top + room / 2]; };
 export default {
   cam: [[0, 184, 7, 0, 6.5, 0, 23.5, 43, 19, 0, .02], [1, 180, 3, 0, 7.4, 0, 14, 24, 17, 0, 0], [LAST, 180, 3, 0, 7.4, 0, 14, 24, 17, 0, 0], [LAST + 1.4, 184, 12, 0, 6.6, 0, 24, 43, 19, 0, 0]],
   camTall: [[0, 183, 7, 0, 7.2, 0, 36, 25.5, 17, 0, -.05], [1, 180, 4, 0, 7.4, 0, 24, 21.4, 16, 0, -.1], [LAST, 180, 4, 0, 7.4, 0, 24, 21.4, 16, 0, -.1], [LAST + 1.4, 184, 12, 0, 6.6, 0, 34, 27, 17, 0, 0]],
   clouds: [[-.88, .56, .14, .074, 1], [-.46, .70, .36, .05, 2], [.46, .70, .36, .05, 3], [.90, .54, .2, .068, 4]],
-  plain: true, day: (p) => 1 - .66 * near(p), sway: (p) => 1 - .92 * near(p),
-  // the whole spread as large as the window allows, between the menu above and the words below
+  plain: true, day: (p) => 1 - .66 * near(p), sway: (p) => 1 - near(p),
   frame(v, p, w, h) {
-    const k = near(p); if (!k) return; const tall = w < h, top = tall ? 64 : 78, foot = tall ? Math.max(210, h * .38) : 124, room = h - top - foot, px = Math.min(w * (tall ? 1 : .986) / (2 * W), room / H), full = h / px, now = Math.max(v[5], v[6] / Math.min(w / h, 16 / 9));
-    v[0] = mix(v[0], 180, k); v[1] = mix(v[1], .6, k); v[2] = mix(v[2], X, k); v[3] = mix(v[3], Y + H / 2, k); v[4] = mix(v[4], face, k); v[5] = Math.exp(mix(Math.log(now), Math.log(full), k)); v[6] = v[5] * .1; v[7] = mix(v[7], 12, k); v[8] *= 1 - k; v[9] = mix(v[9], 2 * (top + room / 2) / h - 1, k);
+    const k = near(p); if (!k) return; const [px, mid] = fit(w, h), full = h / px, now = Math.max(v[5], v[6] / Math.min(w / h, 16 / 9));
+    v[0] = mix(v[0], 180, k); v[1] = mix(v[1], 0, k); v[2] = mix(v[2], X, k); v[3] = mix(v[3], Y + H / 2, k); v[4] = mix(v[4], face, k); v[5] = Math.exp(mix(Math.log(now), Math.log(full), k)); v[6] = v[5] * .1; v[7] = mix(v[7], 12, k); v[8] *= 1 - k; v[9] = mix(v[9], 2 * mid / h - 1, k);
   },
+  idle: () => atRest,
   async setup(api) {
     const { gl, meta, scene, material, texture, picture, post, U, MOVE, phone } = api, [bx, by, bz, , , e0, g0, tau] = meta.book, root = document.documentElement, q0 = new URLSearchParams(location.search), still = root.classList.contains('still') || q0.has('still');
     let rise = 0; for (let i = 0; i < 400; i++) rise += Math.sin(e0 + (g0 - e0) * Math.exp(-(i + .5) / 400 / tau)) / 400; rise = rise * W + .06; face = bz + rise;
@@ -42,20 +45,31 @@ export default {
     const force = q0.get('leaf'); let c = 0, before = 0; const rest = () => L.reduce((a, n) => a.then(() => Promise.all([load(n, 1), load(n + 1, 1)])), Promise.resolve()); setTimeout(rest, still ? 0 : 900); await Promise.all([6, 7, 8, 9].map((n) => load(n, still ? best : 1)));
     const flat = (k) => Math.min(L.length - 1, Math.max(0, k)), left = (k) => L[flat(k)], right = (k) => L[flat(k)] + 1;
     // which spread is open at a place of the story, and the place where a spread is open
-    const open = (p) => { const i = Math.min(LAST - 1, Math.floor(p)), [a, b] = STOP[i], n = b - a + 1; return i ? a + Math.min(n - 1, Math.max(0, Math.floor((p - i - .04) / .92 * n))) : p > .42 ? 1 : 0; };
-    const place = (j) => { const i = STOP.findIndex(([a, b]) => j >= a && j <= b), [a, b] = STOP[i]; return i + .04 + .92 * (j - a + .5) / (b - a + 1); };
+    const open = (p) => { const i = Math.min(LAST - 1, Math.floor(p)), [a, b] = STOP[i], n = b - a + 1; return i ? a + Math.min(n - 1, Math.max(0, Math.floor((p - i - .04) / .92 * n))) : 0; };
+    const place = (j) => { const i = STOP.findIndex(([a, b], k) => k && j >= a && j <= b), [a, b] = STOP[i]; return i + .04 + .92 * (j - a + .5) / (b - a + 1); };
     // arrows and arrow keys turn one spread further
-    const go = (d) => { const j = open(api.now()) + d; if (j < 1) scrollTo({ top: 0, behavior: 'smooth' }); else if (j < L.length) api.go(place(j)); else document.getElementById('book').scrollIntoView({ behavior: 'smooth' }); };
+    const go = (d) => { const j = open(api.now()) + d; if (j < 0) scrollTo({ top: 0, behavior: 'smooth' }); else if (j < L.length) api.go(place(j)); else document.getElementById('book').scrollIntoView({ behavior: 'smooth' }); };
     document.querySelectorAll('.turns button').forEach((b) => b.addEventListener('click', () => go(+b.dataset.by))); addEventListener('keydown', (e) => { if (root.dataset.now !== 'chapter' || e.ctrlKey || e.metaKey || e.altKey) return; const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); go(d); } });
     const vig = post.u.uVig.value, soft = post.u.uSoft.value;
+    // At rest the pages are real pictures laid exactly over the book: sharp on every screen, however much or little the graphics card can do.
+    const sheet = document.createElement('div'), SI = [new Image(), new Image()], next = [new Image(), new Image()]; sheet.id = 'sheet'; sheet.setAttribute('aria-hidden', 'true'); let have = 0, ready = 0, size = '', ahead = 0;
+    SI.forEach((i) => { i.alt = ''; i.decoding = 'async'; i.draggable = false; sheet.append(i); }); document.getElementById('backdrop').append(sheet);
+    const fill = (i, n) => { const f = `full-portfolio/${String(n).padStart(2, '0')}`; i.sizes = size; i.srcset = `${f}.webp 1800w, ${f}-l.webp 2880w`; i.src = `${f}.webp`; return i.decode(); };
+    const lay = () => { const w = innerWidth, h = innerHeight, [px, mid] = fit(w, h), now = `${Math.max(700, Math.ceil(W * px))}px`; sheet.style.cssText = `left:${w / 2 - W * px}px;top:${mid - H * px / 2}px;width:${2 * W * px}px;height:${H * px}px`; if (now !== size) { size = now; have = ready = ahead = 0; } };
+    const bring = (n) => { if (have === n) return; have = n; ready = 0; Promise.all([fill(SI[0], n), fill(SI[1], n + 1)]).then(() => { if (have === n) ready = n; }).catch(() => {}); };
+    addEventListener('resize', () => { atRest = false; sheet.classList.remove('on'); }); lay();
     return (t, p) => {
       const k0 = near(p), end = ease((p - LAST + .28) / .85); uFlat.value = k0; uPage.value = mix(1, .17, end); U.uBody.value = Math.max(0, 1 - k0 * 1.6); post.u.uVig.value = vig * (1 - k0); post.u.uSoft.value = soft * (1 - k0); { const up = 24 * ease((p - .04) / .5) * (1 - ease((p - LAST + .02) / .6)); for (const c of api.clouds.items) c.uUp.value = up; }
       { const sunk = ease(k0 * 1.35); MOVE[1].makeTranslation(0, -4.4 * sunk, 0); uGone.value = sunk; under.visible = sunk < 1; for (const [i, y] of riders) iP.setY(i, y - 4.4 * sunk); iP.needsUpdate = true; }
-      const paused = root.classList.contains('paused'), to = p < .42 ? (paused ? 0 : Math.floor(t / 4.6) % 4) : p >= LAST ? L.length - 1 : open(p);
+      // no page turns before the camera shows the whole spread
+      const paused = root.classList.contains('paused'), want = p >= LAST ? L.length - 1 : open(p), to = k0 < .9995 && p < 2 && want > c && !still ? Math.ceil(c - 1e-3) : want;
       const dt = Math.min(.1, Math.max(0, t - before)); before = t; const far = to - c; if (still || paused) c = to; else c += Math.sign(far) * Math.min(Math.abs(far), dt * Math.max(1.05, Math.abs(far) * 1.6)); if (force) c = +force;
       const k = Math.min(L.length - 2, Math.floor(c + 1e-4)), s = Math.min(1, Math.max(0, c - k)), sharp = still || k0 > .3 ? best : 2;
       both(left(k), 2); both(left(k + 1), 2); if (sharp > 2) { both(left(to), 3); if (s < .02 && k !== to) both(left(k), 3); } for (const j of [k - 1, k + 2, to + 1]) if (j >= 0 && j < L.length) both(left(j), 2);
       last.uB.value = tex(left(k)); turn.uA.value = tex(right(k)); turn.uB.value = tex(left(k + 1)); base.uA.value = tex(right(k + 1)); turn.uT.value = s;
+      // the pictures of the spread that comes next are fetched while its page still turns
+      if (k0 > .5) { if (!sheet.classList.contains('on')) lay(); bring(left(to)); } const on = k0 > .9995 && c === to && ready === left(to); if (on !== atRest) { atRest = on; sheet.classList.toggle('on', on); }
+      if (on && ahead !== left(to)) { ahead = left(to); const n = left(to + 1); if (n !== ahead) { fill(next[0], n).catch(() => {}); fill(next[1], n + 1).catch(() => {}); } }
       for (const [n, q] of P) { const far = Math.abs(L.indexOf(n - n % 2) - to); if ((q.level === 3 && far > 2) || (q.level === 2 && far > 5)) { q.tex.dispose(); P.delete(n); load(n, 1); } }
     };
   },
