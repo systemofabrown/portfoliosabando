@@ -1,193 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Drawings & Sketches - Erick Sabando</title>
-<link rel="icon" href="../favicon.ico" sizes="any" />
-<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
-<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    min-height: 100vh;
-    background: radial-gradient(ellipse 120% 90% at 50% -10%, #2a2a2f, #121214 72%);
-    color: #f2f2f5;
-    font-family: "Archivo", system-ui, sans-serif;
-    display: flex; flex-direction: column;
-    -webkit-font-smoothing: antialiased;
-  }
-  header {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 1.6rem clamp(1.5rem, 4vw, 3.5rem);
-    border-bottom: 1px solid rgba(255,255,255,0.10);
-  }
-  .back {
-    font-family: "Geist Mono", monospace; font-size: 0.76rem; text-transform: uppercase;
-    letter-spacing: 0.18em; color: #a51c30; text-decoration: none;
-    transition: color 0.3s ease, transform 0.3s ease; display: inline-block;
-  }
-  .back:hover { color: #fff; transform: translateX(-3px); }
-  .brand {
-    font-family: "Geist Mono", monospace; font-size: 0.74rem; letter-spacing: 0.16em;
-    text-transform: uppercase; color: rgba(242,242,245,0.6);
-  }
-  main {
-    flex: 1; display: flex; flex-direction: column; justify-content: flex-start;
-    padding: clamp(3rem, 7vw, 5rem) clamp(1.5rem, 4vw, 3.5rem) 7rem; width: 100%; max-width: 1400px;
-  }
-  .eyebrow {
-    font-family: "Geist Mono", monospace; color: #a51c30; text-transform: uppercase;
-    letter-spacing: 0.22em; font-size: 0.8rem; margin-bottom: 1rem;
-  }
-  h1 {
-    font-family: "Anton", "Impact", sans-serif; text-transform: uppercase;
-    font-size: clamp(2.6rem, 11vw, 7rem); line-height: 0.9; letter-spacing: 0.02em;
-  }
-  .lead {
-    margin-top: 1.4rem; max-width: 60ch; color: rgba(242,242,245,0.72);
-    font-size: 1.1rem; line-height: 1.65;
-  }
-  /* masonry gallery of full sketches */
-  .gallery { margin-top: 2.6rem; columns: 3 340px; column-gap: 1.5rem; }
-  .shot {
-    break-inside: avoid; display: block; width: 100%; margin: 0 0 1.5rem; padding: 0;
-    background: none; border: 0; text-align: left; cursor: var(--cur-hot); color: inherit;
-  }
-  .shot-frame {
-    border: 1px solid rgba(255,255,255,0.16); border-radius: 12px; overflow: hidden;
-    background: #0c0c0e; box-shadow: 0 12px 30px rgba(0,0,0,0.34);
-    transition: transform .35s ease, border-color .35s ease;
-  }
-  .shot:hover .shot-frame { transform: translateY(-3px); border-color: rgba(255,255,255,0.42); }
-  .shot:focus-visible .shot-frame { outline: 2px solid #a51c30; outline-offset: 2px; }
-  .shot img { width: 100%; height: auto; display: block; }
-  .shot-cap {
-    margin-top: 0.7rem; font-family: "Geist Mono", monospace; font-size: 0.72rem;
-    letter-spacing: 0.14em; text-transform: uppercase; color: rgba(242,242,245,0.6);
-    transition: color .3s ease;
-  }
-  .shot:hover .shot-cap { color: #fff; }
-  /* lightbox */
-  .lightbox { position: fixed; inset: 0; z-index: 1000; display: none;
-    background: rgba(8,8,10,0.93); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-    overflow: auto; padding: 3.2rem 1rem; }
-  .lightbox.open { display: block; }
-  .lightbox img { display: block; margin: 0 auto; width: auto; max-width: min(1000px, 94vw);
-    max-height: none; height: auto; border-radius: 8px; box-shadow: 0 30px 90px rgba(0,0,0,0.6); }
-  .lightbox-close { position: fixed; top: 1rem; right: 1.2rem; z-index: 1001;
-    width: 46px; height: 46px; border-radius: 50%; cursor: var(--cur-hot); font-size: 1.6rem; line-height: 1;
-    color: #fff; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3);
-    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background .3s ease; }
-  .lightbox-close:hover { background: rgba(255,255,255,0.24); }
-  .lightbox-cap { margin: 1rem auto 0; max-width: 1000px; text-align: center; color: #f2f2f5;
-    font-family: "Anton", Impact, sans-serif; text-transform: uppercase; letter-spacing: 0.03em; font-size: 1.4rem; }
-  footer {
-    padding: 1.4rem clamp(1.5rem, 4vw, 3.5rem); border-top: 1px solid rgba(255,255,255,0.10);
-    font-family: "Geist Mono", monospace; font-size: 0.72rem; letter-spacing: 0.14em;
-    text-transform: uppercase; color: #a51c30;
-  }
-  /* mobile-subpage */
-  @media (max-width: 560px) {
-    header { padding: 1.1rem 1.25rem; }
-    .brand { display: none; }
-    main { padding-left: 1.25rem; padding-right: 1.25rem; }
-  }
-
-  /* North-arrow cursor (after the arrow in the ES logo): solid black in neutral areas,
-     glowing white over anything clickable. Hotspot = arrow tip. */
-  :root {
-    --cur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='%230a0a0b' stroke='%23ffffff' stroke-opacity='0.85' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E") 16 3, auto;
-    --cur-hot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.05' stroke-width='6.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='5.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.12' stroke-width='4.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.18' stroke-width='3.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.3' stroke-width='2.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='%23ffffff' stroke='%231c1c20' stroke-opacity='0.6' stroke-width='0.8' stroke-linejoin='round'/%3E%3C/svg%3E") 16 3, pointer;
-  }
-  html, body { cursor: var(--cur); }
-  a, button, [role="button"], [data-lightbox], .card, .shot, .project, label, summary { cursor: var(--cur-hot); }
-  input, textarea, select { cursor: auto; }
-</style>
+<meta charset="utf-8">
+<title>Drawings &amp; Sketches - Erick Sabando</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Hand drawings and concept sketches by Erick Sabando: sections, plans and parti studies worked out in pen and pencil.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stage/stage.css">
+<link rel="modulepreload" href="ai-collaboration/vendor/three.js">
 </head>
-<body>
-  <header>
-    <a class="back" href="../portfolio.html">&larr; Back to portfolio</a>
-    <span class="brand">Erick Sabando &middot; Arch &middot; Designer &middot; Drafter &middot; Visualization Artist</span>
-  </header>
-  <main>
-    <div class="eyebrow">[ Drawings &amp; Sketches ]</div>
-    <h1>Drawings &amp; Sketches</h1>
-    <p class="lead">Hand drawings and concept sketches - sections, plans, and parti studies
-      worked out in pen and pencil. Click any sketch to enlarge.</p>
-    <div class="gallery">
-      <button class="shot" data-full="drawings-and-sketches/watering-hole-iso.jpg" data-cap="Concept ISO - Moments">
-        <div class="shot-frame"><img src="drawings-and-sketches/watering-hole-iso.jpg" alt="Concept ISO - Moments" loading="lazy" /></div>
-        <div class="shot-cap">Concept ISO &middot; ARC 302</div>
-      </button>
-      <button class="shot" data-full="drawings-and-sketches/east-elevation.jpg" data-cap="East Elevation">
-        <div class="shot-frame"><img src="drawings-and-sketches/east-elevation.jpg" alt="East Elevation" loading="lazy" /></div>
-        <div class="shot-cap">East Elevation &middot; ARC 302</div>
-      </button>
-      <button class="shot" data-full="drawings-and-sketches/floor-plan.jpg" data-cap="Floor Plan">
-        <div class="shot-frame"><img src="drawings-and-sketches/floor-plan.jpg" alt="Floor Plan" loading="lazy" /></div>
-        <div class="shot-cap">Floor Plan &middot; ARC 302</div>
-      </button>
-      <button class="shot" data-full="drawings-and-sketches/iso-parti-plan-2.jpg" data-cap="Plan 2 - ISO Parti">
-        <div class="shot-frame"><img src="drawings-and-sketches/iso-parti-plan-2.jpg" alt="Plan 2 - ISO Parti" loading="lazy" /></div>
-        <div class="shot-cap">Plan 2 &middot; ISO Parti</div>
-      </button>
-    </div>
-  </main>
-
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox-close" aria-label="Close">&times;</button>
-    <img id="lightbox-img" src="" alt="" />
-    <div class="lightbox-cap" id="lightbox-cap"></div>
-  </div>
-
-  <footer>&copy; 2025 - Erick Sabando</footer>
-
-  <script>
-    (function () {
-      var lb = document.getElementById('lightbox'),
-          img = document.getElementById('lightbox-img'),
-          cap = document.getElementById('lightbox-cap');
-      function open(src, label) {
-        img.src = src; img.alt = label || ''; cap.textContent = label || '';
-        lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-      }
-      function close() {
-        lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true');
-        img.src = ''; document.body.style.overflow = '';
-      }
-      document.querySelectorAll('.shot').forEach(function (b) {
-        b.addEventListener('click', function () { open(b.dataset.full, b.dataset.cap); });
-      });
-      lb.addEventListener('click', function (e) {
-        if (e.target === lb || e.target.classList.contains('lightbox-close')) close();
-      });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-    })();
-  </script>
-<script>
-/* "Back to portfolio": use history.back() only when we came from the main page
-   (restores its scroll position); otherwise follow the plain href. Kept out of
-   an inline onclick because Netlify's Pretty URLs post-processing mangles
-   quotes inside rewritten attributes. */
-(function () {
-  var b = document.querySelector('a.back');
-  if (!b) return;
-  b.addEventListener('click', function (e) {
-    try {
-      var r = new URL(document.referrer);
-      if (r.origin === location.origin &&
-          (r.pathname === '/' || r.pathname.indexOf('portfolio') > -1)) {
-        e.preventDefault();
-        history.back();
-      }
-    } catch (_) {}
-  });
-})();
-</script>
+<body data-scene="drawings">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="glassDistort" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.009 0.011" numOctaves="2" seed="11" result="n"/><feGaussianBlur in="n" stdDeviation="1" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div id="backdrop" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="stage/scenes/drawings-still-m.webp"><img id="poster" src="stage/scenes/drawings-still.webp" alt="" fetchpriority="high"></picture><canvas id="stage"></canvas></div>
+<div class="frame" aria-hidden="true"></div>
+<div class="capsule" aria-hidden="true"><i></i></div>
+<nav class="top" aria-label="Main">
+<a class="logo" href="../portfolio.html" aria-label="Erick Sabando, home"><img src="ai-collaboration/es-logo.webp" width="240" height="145" alt="Erick Sabando"></a>
+<ul><li><a href="../portfolio.html#work" class="here">Work</a></li><li><a href="../portfolio.html#skills">Skills</a></li><li><a href="../portfolio.html#experience">Experience</a></li><li><a href="../portfolio.html#about">About</a></li></ul>
+<div class="right"><button type="button" class="glass" id="motion" aria-label="Pause motion" title="Pause motion" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5v11M15.5 6.5v11"/><path d="M9 6.2 18 12l-9 5.8z"/></svg></button><a class="glass" href="../portfolio.html#contact">Get in touch</a></div>
+</nav>
+<main>
+<section data-chapter="open"><h1>Drawings &amp; Sketches</h1>
+<div class="cap low" data-cap="0"><p>Worked out in pen and pencil.</p><p class="go">Scroll to see each sheet</p></div></section>
+<section data-chapter="1" style="--h:130" aria-label="Concept iso"><div class="cap" data-cap="1"><h2>Concept iso</h2><p>Roof, court, campfire and watering hole on one page, with sunset and sunrise marked in the corners. Pen and pencil, ARC 302.</p><img class="alt" src="stage/scenes/drawings-1.webp" width="1200" height="675" loading="lazy" alt=""></div></section>
+<section data-chapter="2" style="--h:130" aria-label="East elevation"><div class="cap" data-cap="2"><h2>East elevation</h2><p>A corrugated roof, two columns and glazed bays beside a wide door, drawn at half an inch to the foot. ARC 302.</p><img class="alt" src="stage/scenes/drawings-2.webp" width="1200" height="675" loading="lazy" alt=""></div></section>
+<section data-chapter="3" style="--h:130" aria-label="Floor plan"><div class="cap" data-cap="3"><h2>Floor plan</h2><p>Classroom and reception between the water tanks and a raised deck. ARC 302.</p><img class="alt" src="stage/scenes/drawings-3.webp" width="1200" height="675" loading="lazy" alt=""></div></section>
+<section data-chapter="4" style="--h:225" aria-label="Plan 2, iso parti"><div class="cap" data-cap="4"><h2>Plan 2, iso parti</h2><p>The program stacked as boxes, from the kitchen to the sports court. One thirty-second of an inch to the foot.</p><img class="alt" src="stage/scenes/drawings-4.webp" width="1200" height="675" loading="lazy" alt=""></div></section>
+<div data-chapter="end" class="rest">
+<section aria-labelledby="sheets"><h2 id="sheets">The sheets</h2><p>Click a sheet to read the notes on it.</p><div class="sheets four"><button type="button" class="shot" data-full="drawings-and-sketches/watering-hole-iso.jpg"><img src="drawings-and-sketches/concept-s.webp" width="900" height="630" loading="lazy" alt=""><span>Concept iso, ARC 302</span></button><button type="button" class="shot" data-full="drawings-and-sketches/elevation.webp"><img src="drawings-and-sketches/elevation-s.webp" width="900" height="742" loading="lazy" alt=""><span>East elevation, ARC 302</span></button><button type="button" class="shot" data-full="drawings-and-sketches/plan.webp"><img src="drawings-and-sketches/plan-s.webp" width="900" height="729" loading="lazy" alt=""><span>Floor plan, ARC 302</span></button><button type="button" class="shot" data-full="drawings-and-sketches/iso-parti-plan-2.jpg"><img src="drawings-and-sketches/parti-s.webp" width="900" height="670" loading="lazy" alt=""><span>Plan 2, iso parti</span></button></div></section>
+<footer><p><span>Next</span><a href="full-portfolio.html">Portfolio</a></p><p><a href="../portfolio.html#work">Back to the portfolio</a><span>© 2026 Erick Sabando</span></p></footer>
+</div>
+</main>
+<nav id="index" aria-label="Chapters"><a href="#" data-to="1">Concept</a><a href="#" data-to="2">Elevation</a><a href="#" data-to="3">Plan</a><a href="#" data-to="4">Parti</a></nav>
+<div id="load" aria-hidden="true"><i></i></div>
+<div class="box" id="box" role="dialog" aria-modal="true" aria-label="Large view" hidden><button type="button" aria-label="Close">&times;</button><img src="data:," alt=""></div>
+<script src="stage/page.js"></script>
+<script type="module" src="stage/stage.js"></script>
 </body>
 </html>

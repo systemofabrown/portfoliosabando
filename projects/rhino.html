@@ -1,239 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="utf-8">
 <title>Rhino - Erick Sabando</title>
-<link rel="icon" href="../favicon.ico" sizes="any" />
-<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
-<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    min-height: 100vh;
-    background: radial-gradient(ellipse 120% 90% at 50% -10%, #2a2a2f, #121214 72%);
-    color: #f2f2f5;
-    font-family: "Archivo", system-ui, sans-serif;
-    display: flex; flex-direction: column;
-    -webkit-font-smoothing: antialiased;
-  }
-  header {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 1.6rem clamp(1.5rem, 4vw, 3.5rem);
-    border-bottom: 1px solid rgba(255,255,255,0.10);
-  }
-  .back {
-    font-family: "Geist Mono", monospace; font-size: 0.76rem; text-transform: uppercase;
-    letter-spacing: 0.18em; color: #a51c30; text-decoration: none;
-    transition: color 0.3s ease, transform 0.3s ease; display: inline-block;
-  }
-  .back:hover { color: #fff; transform: translateX(-3px); }
-  .brand {
-    font-family: "Geist Mono", monospace; font-size: 0.74rem; letter-spacing: 0.16em;
-    text-transform: uppercase; color: rgba(242,242,245,0.6);
-  }
-  main {
-    flex: 1; display: flex; flex-direction: column; justify-content: flex-start;
-    padding: clamp(3rem, 7vw, 5rem) clamp(1.5rem, 4vw, 3.5rem) 7rem; width: 100%; max-width: 1400px;
-  }
-  .eyebrow {
-    font-family: "Geist Mono", monospace; color: #a51c30; text-transform: uppercase;
-    letter-spacing: 0.22em; font-size: 0.8rem; margin-bottom: 1rem;
-  }
-  h1 {
-    font-family: "Anton", "Impact", sans-serif; text-transform: uppercase;
-    font-size: clamp(2.8rem, 11vw, 7rem); line-height: 0.9; letter-spacing: 0.02em;
-  }
-  .lead {
-    margin-top: 1.4rem; max-width: 60ch; color: rgba(242,242,245,0.72);
-    font-size: 1.1rem; line-height: 1.65;
-  }
-  /* gallery of clickable stills */
-  .gallery {
-    margin-top: 2.6rem; display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.4rem;
-  }
-  .shot {
-    position: relative; padding: 0; border: 1px solid rgba(255,255,255,0.16);
-    border-radius: 12px; overflow: hidden; cursor: var(--cur-hot); background: #0c0c0e;
-    aspect-ratio: 16 / 9; opacity: 0.9;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.34);
-    transition: opacity .35s ease, transform .35s ease, border-color .35s ease;
-  }
-  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
-  .shot:hover { opacity: 1; transform: translateY(-3px); border-color: rgba(255,255,255,0.42); }
-  .shot:hover img { transform: scale(1.05); }
-  .shot:focus-visible { outline: 2px solid #a51c30; outline-offset: 2px; }
-  .shot-num {
-    position: absolute; top: 0.8rem; left: 0.8rem; font-family: "Geist Mono", monospace;
-    font-size: 0.64rem; letter-spacing: 0.16em; color: #fff; background: rgba(14,14,17,0.6);
-    border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; padding: 0.3rem 0.7rem;
-    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  }
-  .shot-360 {
-    position: absolute; bottom: 0.8rem; right: 0.8rem; font-family: "Geist Mono", monospace;
-    font-size: 0.62rem; letter-spacing: 0.14em; color: #fff; background: rgba(165,28,48,0.72);
-    border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; padding: 0.3rem 0.65rem;
-    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  }
-  /* lightbox */
-  .lightbox {
-    position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
-    padding: 3vh 3vw; background: rgba(8,8,9,0.93);
-    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-    opacity: 0; pointer-events: none; transition: opacity .3s ease;
-  }
-  .lightbox.open { opacity: 1; pointer-events: auto; }
-  .lightbox img { max-width: 94vw; max-height: 90vh; object-fit: contain; border-radius: 6px;
-    box-shadow: 0 30px 80px rgba(0,0,0,0.6); }
-  .lightbox-close {
-    position: absolute; top: 1.1rem; right: 1.3rem; width: 44px; height: 44px; border-radius: 50%;
-    border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.12); color: #fff;
-    font-size: 1.6rem; line-height: 1; cursor: var(--cur-hot); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-    transition: background .3s ease;
-  }
-  .lightbox-close:hover { background: rgba(255,255,255,0.24); }
-  .lightbox.is-turntable img { cursor: grab; }
-  .lightbox.is-turntable img:active { cursor: grabbing; }
-  .lightbox-hint {
-    position: absolute; bottom: 1.4rem; left: 50%; transform: translateX(-50%); display: none;
-    font-family: "Geist Mono", monospace; font-size: 0.7rem; letter-spacing: 0.16em;
-    text-transform: uppercase; color: rgba(255,255,255,0.7); pointer-events: none;
-  }
-  footer {
-    padding: 1.4rem clamp(1.5rem, 4vw, 3.5rem); border-top: 1px solid rgba(255,255,255,0.10);
-    font-family: "Geist Mono", monospace; font-size: 0.72rem; letter-spacing: 0.14em;
-    text-transform: uppercase; color: #a51c30;
-  }
-  /* mobile-subpage */
-  @media (max-width: 560px) {
-    header { padding: 1.1rem 1.25rem; }
-    .brand { display: none; }
-    main { padding-left: 1.25rem; padding-right: 1.25rem; }
-  }
-
-  /* North-arrow cursor (after the arrow in the ES logo): solid black in neutral areas,
-     glowing white over anything clickable. Hotspot = arrow tip. */
-  :root {
-    --cur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='%230a0a0b' stroke='%23ffffff' stroke-opacity='0.85' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E") 16 3, auto;
-    --cur-hot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.05' stroke-width='6.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='5.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.12' stroke-width='4.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.18' stroke-width='3.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.3' stroke-width='2.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='%23ffffff' stroke='%231c1c20' stroke-opacity='0.6' stroke-width='0.8' stroke-linejoin='round'/%3E%3C/svg%3E") 16 3, pointer;
-  }
-  html, body { cursor: var(--cur); }
-  a, button, [role="button"], [data-lightbox], .card, .shot, .project, label, summary { cursor: var(--cur-hot); }
-  input, textarea, select { cursor: auto; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Seven concept massings modeled in Rhino by Erick Sabando and shown as clay models you can turn: five roof studies, Gugulethu Kindergarten and Moonlight Library.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stage/stage.css">
+<link rel="modulepreload" href="ai-collaboration/vendor/three.js">
 </head>
-<body>
-  <header>
-    <a class="back" href="../portfolio.html">&larr; Back to portfolio</a>
-    <span class="brand">Erick Sabando &middot; Arch &middot; Designer &middot; Drafter &middot; Visualization Artist</span>
-  </header>
-  <main>
-    <div class="eyebrow">[ Rhino &middot; Concept Massing ]</div>
-    <h1>Rhino</h1>
-    <p class="lead">Concept massing studies modeled in Rhino and rendered as clean clay -
-      exploratory schemes for the site. Click any still to enlarge.</p>
-    <div class="gallery">
-      <button class="shot" data-turntable="rhino/turntable-1" data-frames="49"><img src="rhino/massing-01.jpg" alt="Massing study 01 - 360° turntable" loading="lazy" /><span class="shot-num">01</span><span class="shot-360">&#8635; 360&deg;</span></button>
-      <button class="shot" data-turntable="rhino/turntable-2" data-frames="60"><img src="rhino/massing-02.jpg" alt="Massing study 02 - 360° turntable" loading="lazy" /><span class="shot-num">02</span><span class="shot-360">&#8635; 360&deg;</span></button>
-      <button class="shot" data-full="rhino/massing-03.jpg"><img src="rhino/massing-03.jpg" alt="Massing study 03" loading="lazy" /><span class="shot-num">03</span></button>
-      <button class="shot" data-full="rhino/massing-04.jpg"><img src="rhino/massing-04.jpg" alt="Massing study 04" loading="lazy" /><span class="shot-num">04</span></button>
-      <button class="shot" data-full="rhino/massing-05.jpg"><img src="rhino/massing-05.jpg" alt="Massing study 05" loading="lazy" /><span class="shot-num">05</span></button>
-      <button class="shot" data-full="rhino/massing-06.jpg"><img src="rhino/massing-06.jpg" alt="Massing study 06" loading="lazy" /><span class="shot-num">06</span></button>
-    </div>
-  </main>
-
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox-close" aria-label="Close">&times;</button>
-    <img id="lightbox-img" src="" alt="" />
-    <div class="lightbox-hint" id="lightbox-hint">Scroll to spin &middot; drag to scrub</div>
-  </div>
-
-  <footer>&copy; 2025 - Erick Sabando</footer>
-
-  <script>
-    (function () {
-      var lb = document.getElementById('lightbox'),
-          img = document.getElementById('lightbox-img'),
-          hint = document.getElementById('lightbox-hint');
-      var tt = { frames: [], idx: 0, timer: null, drag: false, x0: 0, i0: 0 };
-
-      function pad(n){ return (n < 10 ? '0' : '') + n; }
-      function ttClear(){ if (tt.timer){ clearInterval(tt.timer); tt.timer = null; } tt.frames = []; }
-      function ttShow(i){
-        if (!tt.frames.length) return;
-        var n = tt.frames.length; tt.idx = ((i % n) + n) % n; img.src = tt.frames[tt.idx].src;
-      }
-      function openTurntable(base, count, alt){
-        ttClear(); tt.idx = 0;
-        for (var i = 1; i <= count; i++){ var im = new Image(); im.src = base + '/' + pad(i) + '.jpg'; tt.frames.push(im); }
-        img.alt = alt || ''; img.src = tt.frames[0].src;
-        lb.classList.add('open', 'is-turntable'); lb.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-        if (hint) hint.style.display = 'block';
-      }
-      function openStill(src, alt){
-        ttClear(); img.src = src; img.alt = alt || '';
-        lb.classList.add('open'); lb.classList.remove('is-turntable'); lb.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-        if (hint) hint.style.display = 'none';
-      }
-      function close(){
-        ttClear(); lb.classList.remove('open', 'is-turntable'); lb.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = ''; img.src = '';
-      }
-      document.querySelectorAll('.shot').forEach(function (b) {
-        b.addEventListener('click', function () {
-          var alt = b.querySelector('img').alt;
-          if (b.dataset.turntable) openTurntable(b.dataset.turntable, parseInt(b.dataset.frames || '60', 10), alt);
-          else openStill(b.dataset.full, alt);
-        });
-      });
-      // drag to scrub the turntable
-      img.addEventListener('pointerdown', function (e) {
-        if (!tt.frames.length) return;
-        tt.drag = true; tt.x0 = e.clientX; tt.i0 = tt.idx;
-        try { img.setPointerCapture(e.pointerId); } catch (_) {}
-        e.preventDefault();
-      });
-      window.addEventListener('pointermove', function (e) {
-        if (!tt.drag) return; ttShow(tt.i0 + Math.round((e.clientX - tt.x0) / 12));
-      });
-      window.addEventListener('pointerup', function () { tt.drag = false; });
-      // scroll to spin
-      lb.addEventListener('wheel', function (e) {
-        if (!tt.frames.length) return;
-        e.preventDefault();
-        ttShow(tt.idx + (e.deltaY > 0 ? 1 : -1) * Math.max(1, Math.round(Math.abs(e.deltaY) / 40)));
-      }, { passive: false });
-      lb.addEventListener('click', function (e) {
-        if (e.target === lb || e.target.classList.contains('lightbox-close')) close();
-      });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-    })();
-  </script>
-<script>
-/* "Back to portfolio": use history.back() only when we came from the main page
-   (restores its scroll position); otherwise follow the plain href. Kept out of
-   an inline onclick because Netlify's Pretty URLs post-processing mangles
-   quotes inside rewritten attributes. */
-(function () {
-  var b = document.querySelector('a.back');
-  if (!b) return;
-  b.addEventListener('click', function (e) {
-    try {
-      var r = new URL(document.referrer);
-      if (r.origin === location.origin &&
-          (r.pathname === '/' || r.pathname.indexOf('portfolio') > -1)) {
-        e.preventDefault();
-        history.back();
-      }
-    } catch (_) {}
-  });
-})();
-</script>
+<body data-scene="rhino">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="glassDistort" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.009 0.011" numOctaves="2" seed="11" result="n"/><feGaussianBlur in="n" stdDeviation="1" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div id="backdrop" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="stage/scenes/rhino-still-m.webp"><img id="poster" src="stage/scenes/rhino-still.webp" alt="" fetchpriority="high"></picture><canvas id="stage"></canvas></div>
+<div class="frame" aria-hidden="true"></div>
+<div class="capsule" aria-hidden="true"><i></i></div>
+<nav class="top" aria-label="Main">
+<a class="logo" href="../portfolio.html" aria-label="Erick Sabando, home"><img src="ai-collaboration/es-logo.webp" width="240" height="145" alt="Erick Sabando"></a>
+<ul><li><a href="../portfolio.html#work" class="here">Work</a></li><li><a href="../portfolio.html#skills">Skills</a></li><li><a href="../portfolio.html#experience">Experience</a></li><li><a href="../portfolio.html#about">About</a></li></ul>
+<div class="right"><button type="button" class="glass" id="motion" aria-label="Pause motion" title="Pause motion" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5v11M15.5 6.5v11"/><path d="M9 6.2 18 12l-9 5.8z"/></svg></button><a class="glass" href="../portfolio.html#contact">Get in touch</a></div>
+</nav>
+<main>
+<section data-chapter="open"><h1>Rhino</h1>
+<div class="cap low" data-cap="0"><p>Seven massings, modeled in Rhino.</p><p class="go">Scroll to walk round them</p></div></section>
+<section data-chapter="1" style="--h:130" aria-label="Round one tree"><div class="cap" data-cap="1"><h2>Round one tree</h2><p>A long roof dips around a single tree, with small openings cut into it. Drag to turn the model.</p><img class="alt" src="stage/scenes/rhino-1.webp" width="1200" height="675" loading="lazy" alt=""></div></section>
+<section data-chapter="2" style="--h:130" aria-label="Anomaly Roof"><div class="cap" data-cap="2"><h2>Anomaly Roof</h2><p>Two curved roofs mirror each other across a court, each with a tree at its corner. You have met them on the home page.</p><img class="alt" src="stage/scenes/rhino-2.webp" width="1200" height="675" loading="lazy" alt=""></div></section>
+<section data-chapter="3" style="--h:130" aria-label="The fold"><div class="cap" data-cap="3"><h2>The fold</h2><p>A wide roof opens in the middle and rests on a much smaller base.</p><img class="alt" src="stage/scenes/rhino-3.webp" width="1200" height="675" loading="lazy" alt=""></div></section>
+<section data-chapter="4" style="--h:130" aria-label="The long bar"><div class="cap" data-cap="4"><h2>The long bar</h2><p>Low and straight, with a tree in its entrance, round windows along the side and a court behind.</p><img class="alt" src="stage/scenes/rhino-4.webp" width="1200" height="675" loading="lazy" alt=""></div></section>
+<section data-chapter="5" style="--h:130" aria-label="Round the court"><div class="cap" data-cap="5"><h2>Round the court</h2><p>Roof segments fan out around a sunken court with trees and two flags.</p><img class="alt" src="stage/scenes/rhino-5.webp" width="1200" height="675" loading="lazy" alt=""></div></section>
+<section data-chapter="6" style="--h:140" aria-label="Gugulethu Kindergarten"><div class="cap" data-cap="6"><h2>Gugulethu Kindergarten</h2><p>Camp Gugu, an early childhood learning center in Gugulethu, South Africa. With Lakin Smith, Justyn Dicelis and Michael Fan, Studio Hanish.</p><img class="alt" src="stage/scenes/rhino-6.webp" width="1200" height="675" loading="lazy" alt=""></div></section>
+<section data-chapter="7" style="--h:225" aria-label="Moonlight Library"><div class="cap" data-cap="7"><h2>Moonlight Library</h2><p>A lakeside library on Tempe Town Lake, between the freeway and a pier that ends in the water. With Yahir Gomez, Studio Weiler.</p><img class="alt" src="stage/scenes/rhino-7.webp" width="1200" height="675" loading="lazy" alt=""></div></section>
+<div data-chapter="end" class="rest">
+<section aria-labelledby="stills"><h2 id="stills">In clean clay</h2><p class="wide">Rapid massing studies that explore form, circulation and site strategy before committing to a scheme. Each one tests a different pairing of roof form, court and circulation spine.</p><div class="sheets"><button type="button" class="shot" data-full="rhino/massing-01.jpg" data-turntable="rhino/turntable-1" data-frames="49"><img src="rhino/massing-01-s.webp" width="900" height="506" loading="lazy" alt="Massing study 1, clay render"><span>Study 1, 360° turntable</span></button><button type="button" class="shot" data-full="rhino/massing-02.jpg" data-turntable="rhino/turntable-2" data-frames="60"><img src="rhino/massing-02-s.webp" width="900" height="506" loading="lazy" alt="Massing study 2, clay render"><span>Anomaly Roof, 360° turntable</span></button><button type="button" class="shot" data-full="rhino/massing-03.jpg"><img src="rhino/massing-03-s.webp" width="900" height="506" loading="lazy" alt="Massing study 3, clay render"><span>Study 3</span></button><button type="button" class="shot" data-full="rhino/massing-04.jpg"><img src="rhino/massing-04-s.webp" width="900" height="506" loading="lazy" alt="Massing study 4, clay render"><span>Study 4</span></button><button type="button" class="shot" data-full="rhino/massing-05.jpg"><img src="rhino/massing-05-s.webp" width="900" height="506" loading="lazy" alt="Massing study 5, clay render"><span>Study 5</span></button><button type="button" class="shot" data-full="rhino/massing-06.jpg"><img src="rhino/massing-06-s.webp" width="900" height="506" loading="lazy" alt="Massing study 6, clay render"><span>Gugulethu Kindergarten</span></button></div></section>
+<footer><p><span>Next</span><a href="construction-management.html">Construction Management</a></p><p><a href="../portfolio.html#work">Back to the portfolio</a><span>© 2026 Erick Sabando</span></p></footer>
+</div>
+</main>
+<nav id="index" aria-label="Chapters"><a href="#" data-to="1">One tree</a><a href="#" data-to="2">Anomaly Roof</a><a href="#" data-to="3">Fold</a><a href="#" data-to="4">Bar</a><a href="#" data-to="5">Court</a><a href="#" data-to="6">Gugulethu</a><a href="#" data-to="7">Library</a></nav>
+<div id="load" aria-hidden="true"><i></i></div>
+<div class="box" id="box" role="dialog" aria-modal="true" aria-label="Large view" hidden><button type="button" aria-label="Close">&times;</button><img src="data:," alt=""></div>
+<script src="stage/page.js"></script>
+<script type="module" src="stage/stage.js"></script>
 </body>
 </html>

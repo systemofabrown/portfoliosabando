@@ -1,159 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="utf-8">
 <title>Construction Management - Erick Sabando</title>
-<link rel="icon" href="../favicon.ico" sizes="any" />
-<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
-<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    min-height: 100vh;
-    background: radial-gradient(ellipse 120% 90% at 50% -10%, #2a2a2f, #121214 72%);
-    color: #f2f2f5;
-    font-family: "Archivo", system-ui, sans-serif;
-    display: flex; flex-direction: column;
-    -webkit-font-smoothing: antialiased;
-  }
-  header {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 1.6rem clamp(1.5rem, 4vw, 3.5rem);
-    border-bottom: 1px solid rgba(255,255,255,0.10);
-  }
-  .back {
-    font-family: "Geist Mono", monospace; font-size: 0.76rem; text-transform: uppercase;
-    letter-spacing: 0.18em; color: #a51c30; text-decoration: none;
-    transition: color 0.3s ease, transform 0.3s ease; display: inline-block;
-  }
-  .back:hover { color: #fff; transform: translateX(-3px); }
-  .brand {
-    font-family: "Geist Mono", monospace; font-size: 0.74rem; letter-spacing: 0.16em;
-    text-transform: uppercase; color: rgba(242,242,245,0.6);
-  }
-  main {
-    flex: 1; display: flex; flex-direction: column; justify-content: flex-start;
-    padding: clamp(3rem, 7vw, 5rem) clamp(1.5rem, 4vw, 3.5rem) 7rem; width: 100%; max-width: 1200px;
-  }
-  .eyebrow {
-    font-family: "Geist Mono", monospace; color: #a51c30; text-transform: uppercase;
-    letter-spacing: 0.22em; font-size: 0.8rem; margin-bottom: 1rem;
-  }
-  h1 {
-    font-family: "Anton", "Impact", sans-serif; text-transform: uppercase;
-    font-size: clamp(2.6rem, 9vw, 6rem); line-height: 0.9; letter-spacing: 0.02em;
-  }
-  .lead {
-    margin-top: 1.4rem; max-width: 64ch; color: rgba(242,242,245,0.72);
-    font-size: 1.1rem; line-height: 1.65;
-  }
-  .work-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem; }
-  .card { text-decoration: none; color: inherit; display: block; max-width: 520px; }
-  .card-visual {
-    aspect-ratio: 16/10; border-radius: 12px; overflow: hidden; position: relative;
-    border: 1px solid rgba(255,255,255,0.20); background: #1a1a1d;
-    box-shadow: 0 12px 34px rgba(0,0,0,0.34);
-    opacity: 0.9; transition: opacity .4s ease, transform .4s ease, border-color .4s ease;
-  }
-  .card:hover .card-visual { opacity: 1; transform: scale(1.03); border-color: rgba(255,255,255,0.42); }
-  .card-visual img { width: 100%; height: 100%; object-fit: cover; }
-  .card-tag {
-    position: absolute; top: 1rem; left: 1rem; font-family: "Geist Mono", monospace;
-    font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.16em; color: #fff;
-    background: rgba(14,14,17,0.6); border: 1px solid rgba(255,255,255,0.28); border-radius: 999px;
-    padding: 0.34rem 0.8rem; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  }
-  .card-year { position: absolute; bottom: 1rem; right: 1rem; font-family: "Geist Mono", monospace;
-    font-size: 0.72rem; color: rgba(255,255,255,0.85); }
-  .card-title { font-family: "Anton", Impact, sans-serif; text-transform: uppercase;
-    font-size: 1.7rem; letter-spacing: 0.015em; margin-top: 1rem; }
-  .card-desc { color: rgba(242,242,245,0.7); margin-top: 0.4rem; font-size: 0.95rem; line-height: 1.5; }
-  .card-open { margin-top: 0.5rem; font-family: "Geist Mono", monospace; font-size: 0.72rem;
-    text-transform: uppercase; letter-spacing: 0.16em; color: #a51c30; transition: transform .3s ease; }
-  .card:hover .card-open { transform: translateX(4px); }
-  footer {
-    padding: 1.4rem clamp(1.5rem, 4vw, 3.5rem); border-top: 1px solid rgba(255,255,255,0.10);
-    font-family: "Geist Mono", monospace; font-size: 0.72rem; letter-spacing: 0.14em;
-    text-transform: uppercase; color: #a51c30;
-  }
-  /* mobile-subpage */
-  @media (max-width: 560px) {
-    header { padding: 1.1rem 1.25rem; }
-    .brand { display: none; }
-    main { padding-left: 1.25rem; padding-right: 1.25rem; }
-  }
-
-  /* North-arrow cursor (after the arrow in the ES logo): solid black in neutral areas,
-     glowing white over anything clickable. Hotspot = arrow tip. */
-  :root {
-    --cur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='%230a0a0b' stroke='%23ffffff' stroke-opacity='0.85' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E") 16 3, auto;
-    --cur-hot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.05' stroke-width='6.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='5.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.12' stroke-width='4.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.18' stroke-width='3.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.3' stroke-width='2.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='%23ffffff' stroke='%231c1c20' stroke-opacity='0.6' stroke-width='0.8' stroke-linejoin='round'/%3E%3C/svg%3E") 16 3, pointer;
-  }
-  html, body { cursor: var(--cur); }
-  a, button, [role="button"], [data-lightbox], .card, .shot, .project, label, summary { cursor: var(--cur-hot); }
-  input, textarea, select { cursor: auto; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cost estimating and project planning coursework by Erick Sabando at the Del E. Webb School of Construction: a complete estimate for a school addition and a planning portfolio across four project types.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stage/stage.css">
+<link rel="modulepreload" href="ai-collaboration/vendor/three.js">
 </head>
-<body>
-  <header>
-    <a class="back" href="../portfolio.html">&larr; Back to portfolio</a>
-    <span class="brand">Erick Sabando &middot; Arch &middot; Designer &middot; Drafter &middot; Visualization Artist</span>
-  </header>
-  <main>
-    <div class="eyebrow">[ Construction Management ]</div>
-    <h1>Construction Management</h1>
-    <p class="lead">Construction-side coursework from ASU's Del E. Webb School of Construction:
-      detailed cost estimating and project planning &amp; scheduling. Click either deliverable to open the PDF.</p>
-    <div class="work-grid">
-      <a class="card" href="construction-management/con383-final-estimating-report.pdf" target="_blank" rel="noopener">
-        <div class="card-visual">
-          <img src="construction-management/con383-thumb.jpg" alt="Sunnyslope HS Classroom Addition render" />
-          <span class="card-tag">CON 383 &middot; Estimating</span>
-          <span class="card-year">2026</span>
-        </div>
-        <div class="card-title">Final Estimating Report</div>
-        <div class="card-desc">Sunnyslope High School Classroom Addition: CSI MasterFormat cost breakdown,
-          quantity takeoffs, and bid summary.</div>
-        <div class="card-open">Open PDF &rarr;</div>
-      </a>
-
-      <a class="card" href="construction-management/con495-project-planning-portfolio.pdf" target="_blank" rel="noopener">
-        <div class="card-visual">
-          <img src="construction-management/con495-thumb.jpg" alt="Project planning portfolio - schedule" />
-          <span class="card-tag">CON 495 &middot; Scheduling</span>
-          <span class="card-year">2026</span>
-        </div>
-        <div class="card-title">Project Planning Portfolio</div>
-        <div class="card-desc">Semester planning portfolio: bar charts, look-ahead and integrated
-          schedules across construction project types.</div>
-        <div class="card-open">Open PDF &rarr;</div>
-      </a>
-    </div>
-  </main>
-  <footer>&copy; 2025 - Erick Sabando</footer>
-<script>
-/* "Back to portfolio": use history.back() only when we came from the main page
-   (restores its scroll position); otherwise follow the plain href. Kept out of
-   an inline onclick because Netlify's Pretty URLs post-processing mangles
-   quotes inside rewritten attributes. */
-(function () {
-  var b = document.querySelector('a.back');
-  if (!b) return;
-  b.addEventListener('click', function (e) {
-    try {
-      var r = new URL(document.referrer);
-      if (r.origin === location.origin &&
-          (r.pathname === '/' || r.pathname.indexOf('portfolio') > -1)) {
-        e.preventDefault();
-        history.back();
-      }
-    } catch (_) {}
-  });
-})();
-</script>
+<body data-scene="construction">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="glassDistort" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.009 0.011" numOctaves="2" seed="11" result="n"/><feGaussianBlur in="n" stdDeviation="1" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div id="backdrop" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="stage/scenes/construction-still-m.webp"><img id="poster" src="stage/scenes/construction-still.webp" alt="" fetchpriority="high"></picture><canvas id="stage"></canvas></div>
+<div class="frame" aria-hidden="true"></div>
+<div class="capsule" aria-hidden="true"><i></i></div>
+<nav class="top" aria-label="Main">
+<a class="logo" href="../portfolio.html" aria-label="Erick Sabando, home"><img src="ai-collaboration/es-logo.webp" width="240" height="145" alt="Erick Sabando"></a>
+<ul><li><a href="../portfolio.html#work" class="here">Work</a></li><li><a href="../portfolio.html#skills">Skills</a></li><li><a href="../portfolio.html#experience">Experience</a></li><li><a href="../portfolio.html#about">About</a></li></ul>
+<div class="right"><button type="button" class="glass" id="motion" aria-label="Pause motion" title="Pause motion" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5v11M15.5 6.5v11"/><path d="M9 6.2 18 12l-9 5.8z"/></svg></button><a class="glass" href="../portfolio.html#contact">Get in touch</a></div>
+</nav>
+<main>
+<section data-chapter="open"><h1>Construction Management</h1>
+<div class="cap low" data-cap="0"><p>Estimating and scheduling coursework.</p><p class="go">Scroll to open the site</p></div></section>
+<section data-chapter="1" style="--h:170" aria-label="The estimate"><div class="cap" data-cap="1"><h2>The estimate</h2><p>Every tower is one CSI division of the Sunnyslope High School Classroom Addition, drawn to scale: $793,749 of direct cost for 5,071 square feet.</p><img class="alt" src="stage/scenes/construction-1.webp" width="1200" height="675" loading="lazy" alt=""></div></section>
+<section data-chapter="2" style="--h:240" aria-label="The schedule"><div class="cap" data-cap="2"><h2>The schedule</h2><p>Light rail, healthcare, bridges and sport facilities: how four kinds of projects get planned, from the master schedule down to the week.</p><img class="alt" src="stage/scenes/construction-2.webp" width="1200" height="675" loading="lazy" alt=""></div></section>
+<div data-chapter="end" class="rest">
+<section aria-labelledby="est"><div class="work"><a class="pic" href="construction-management/con383-final-estimating-report.pdf" target="_blank" rel="noopener"><img src="construction-management/con383.webp" width="1280" height="689" loading="lazy" alt="The classroom addition at Sunnyslope High School"></a><div><h2 id="est">Final estimating report</h2><p>CON 383 at the Del E. Webb School of Construction. A hard bid for a single-story classroom addition in Phoenix, priced with RSMeans 2022 from digital and hand takeoffs.</p><ul class="nums"><li><b>$793,749</b>direct cost</li><li><b>5,071</b>square feet</li><li><b>$157</b>per square foot</li><li><b>$1.08 M</b>final bid</li></ul><a class="glass" href="construction-management/con383-final-estimating-report.pdf" target="_blank" rel="noopener">Read the report, PDF</a></div></div>
+<div class="panel"><h3>Direct cost by division</h3><ol class="bars"><li style="--w:1.0000"><span>General requirements</span><i aria-hidden="true"></i><b>$285,539</b><em>Div. 1</em></li><li style="--w:0.3995"><span>Masonry</span><i aria-hidden="true"></i><b>$114,065</b><em>Div. 4</em></li><li style="--w:0.3704"><span>Electrical, by quote</span><i aria-hidden="true"></i><b>$105,773</b><em>Div. 16</em></li><li style="--w:0.2959"><span>Mechanical, by quote</span><i aria-hidden="true"></i><b>$84,482</b><em>Div. 15</em></li><li style="--w:0.2636"><span>Finishes</span><i aria-hidden="true"></i><b>$75,258</b><em>Div. 9</em></li><li style="--w:0.1279"><span>Woods and plastics</span><i aria-hidden="true"></i><b>$36,507</b><em>Div. 6</em></li><li style="--w:0.0966"><span>Thermal and moisture protection</span><i aria-hidden="true"></i><b>$27,572</b><em>Div. 7</em></li><li style="--w:0.0743"><span>Sitework</span><i aria-hidden="true"></i><b>$21,214</b><em>Div. 2</em></li><li style="--w:0.0607"><span>Concrete</span><i aria-hidden="true"></i><b>$17,320</b><em>Div. 3</em></li><li style="--w:0.0434"><span>Openings</span><i aria-hidden="true"></i><b>$12,396</b><em>Div. 8</em></li><li style="--w:0.0203"><span>Specialties</span><i aria-hidden="true"></i><b>$5,794</b><em>Div. 10</em></li><li style="--w:0.0187"><span>Metals</span><i aria-hidden="true"></i><b>$5,353</b><em>Div. 5</em></li><li style="--w:0.0087"><span>Furnishings</span><i aria-hidden="true"></i><b>$2,476</b><em>Div. 12</em></li></ol></div></section>
+<section aria-labelledby="plan"><div class="work flip"><a class="pic" href="construction-management/con495-project-planning-portfolio.pdf" target="_blank" rel="noopener"><img src="construction-management/con495.webp" width="1280" height="800" loading="lazy" alt="A page of schedules from the planning portfolio"></a><div><h2 id="plan">Project planning portfolio</h2><p>CON 495. What contractors from Kiewit, DPR, Pulice and Mortenson taught about planning light rail, healthcare, bridges and sport facilities, gathered into one reference with example schedules from their projects.</p><a class="glass" href="construction-management/con495-project-planning-portfolio.pdf" target="_blank" rel="noopener">Open the portfolio, PDF</a></div></div></section>
+<footer><p><span>Next</span><a href="revit.html">Revit</a></p><p><a href="../portfolio.html#work">Back to the portfolio</a><span>© 2026 Erick Sabando</span></p></footer>
+</div>
+</main>
+<nav id="index" aria-label="Chapters"><a href="#" data-to="1">Estimate</a><a href="#" data-to="2">Schedule</a></nav>
+<div id="load" aria-hidden="true"><i></i></div>
+<div class="box" id="box" role="dialog" aria-modal="true" aria-label="Large view" hidden><button type="button" aria-label="Close">&times;</button><img src="data:," alt=""></div>
+<script src="stage/page.js"></script>
+<script type="module" src="stage/stage.js"></script>
 </body>
 </html>

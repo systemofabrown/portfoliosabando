@@ -1,193 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="utf-8">
 <title>Interactive Arch Viz - Erick Sabando</title>
-<link rel="icon" href="../favicon.ico" sizes="any" />
-<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
-<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    min-height: 100vh;
-    background: radial-gradient(ellipse 120% 90% at 50% -10%, #2a2a2f, #121214 72%);
-    color: #f2f2f5;
-    font-family: "Archivo", system-ui, sans-serif;
-    display: flex; flex-direction: column;
-    -webkit-font-smoothing: antialiased;
-  }
-  header {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 1.6rem clamp(1.5rem, 4vw, 3.5rem);
-    border-bottom: 1px solid rgba(255,255,255,0.10);
-  }
-  .back {
-    font-family: "Geist Mono", monospace; font-size: 0.76rem; text-transform: uppercase;
-    letter-spacing: 0.18em; color: #a51c30; text-decoration: none;
-    transition: color 0.3s ease, transform 0.3s ease; display: inline-block;
-  }
-  .back:hover { color: #fff; transform: translateX(-3px); }
-  .brand {
-    font-family: "Geist Mono", monospace; font-size: 0.74rem; letter-spacing: 0.16em;
-    text-transform: uppercase; color: rgba(242,242,245,0.6);
-  }
-  main {
-    flex: 1; display: flex; flex-direction: column; justify-content: flex-start;
-    padding: clamp(3rem, 7vw, 5rem) clamp(1.5rem, 4vw, 3.5rem) 7rem; width: 100%; max-width: 1200px;
-  }
-  .eyebrow {
-    font-family: "Geist Mono", monospace; color: #a51c30; text-transform: uppercase;
-    letter-spacing: 0.22em; font-size: 0.8rem; margin-bottom: 1rem;
-  }
-  h1 {
-    font-family: "Anton", "Impact", sans-serif; text-transform: uppercase;
-    font-size: clamp(3rem, 13vw, 9rem); line-height: 0.9; letter-spacing: 0.02em;
-  }
-  .lead {
-    margin-top: 1.6rem; max-width: 56ch; color: rgba(242,242,245,0.72);
-    font-size: 1.12rem; line-height: 1.65;
-  }
-
-  /* one interactive project: picture on the left, the story and the launch button on the right */
-  .feature {
-    margin-top: clamp(2.6rem, 6vw, 4rem);
-    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(1.6rem, 4vw, 3rem); align-items: center;
-  }
-  .feature-visual {
-    display: block; position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 10;
-    border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 16px 44px rgba(0,0,0,0.45); background: #000;
-  }
-  .feature-visual img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
-  .feature-visual:hover img { transform: scale(1.03); }
-  .feature-visual .play {
-    position: absolute; left: 1rem; bottom: 1rem; font-family: "Geist Mono", monospace; font-size: 0.68rem;
-    text-transform: uppercase; letter-spacing: 0.16em; color: #fff; padding: 0.45rem 0.85rem;
-    border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; background: rgba(14,14,17,0.55);
-    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  }
-  .feature-meta {
-    font-family: "Geist Mono", monospace; font-size: 0.72rem; text-transform: uppercase;
-    letter-spacing: 0.16em; color: rgba(242,242,245,0.55); margin-bottom: 0.8rem;
-  }
-  .feature h2 {
-    font-family: "Anton", "Impact", sans-serif; text-transform: uppercase; font-weight: 400;
-    font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 0.98; letter-spacing: 0.02em;
-  }
-  .feature p { margin-top: 1rem; color: rgba(242,242,245,0.72); font-size: 1rem; line-height: 1.65; max-width: 52ch; }
-  .feature ul { list-style: none; margin-top: 1.1rem; display: grid; gap: 0.45rem; }
-  .feature li { position: relative; padding-left: 1.2rem; color: rgba(242,242,245,0.8); font-size: 0.95rem; line-height: 1.5; }
-  .feature li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 0.6rem; height: 1px; background: #a51c30; }
-  .launch {
-    display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 1.6rem;
-    font-family: "Geist Mono", monospace; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.18em;
-    color: #fff; text-decoration: none; background: #a51c30; padding: 0.95rem 1.4rem; border-radius: 999px;
-    transition: background 0.3s ease, transform 0.3s ease;
-  }
-  .launch:hover { background: #c4243b; transform: translateY(-2px); }
-  .launch span { font-size: 1rem; line-height: 1; }
-  .note { margin-top: 0.9rem; font-family: "Geist Mono", monospace; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(242,242,245,0.45); line-height: 1.7; }
-  .team { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.10); font-size: 0.85rem; color: rgba(242,242,245,0.55); line-height: 1.6; }
-  @media (max-width: 860px) { .feature { grid-template-columns: minmax(0, 1fr); } }
-  .feature + .feature { padding-top: clamp(2.6rem, 6vw, 4rem); border-top: 1px solid rgba(255,255,255,0.10); }
-
-  footer {
-    padding: 1.4rem clamp(1.5rem, 4vw, 3.5rem); border-top: 1px solid rgba(255,255,255,0.10);
-    font-family: "Geist Mono", monospace; font-size: 0.72rem; letter-spacing: 0.14em;
-    text-transform: uppercase; color: #a51c30;
-  }
-  /* mobile-subpage */
-  @media (max-width: 560px) {
-    header { padding: 1.1rem 1.25rem; }
-    .brand { display: none; }
-    main { padding-left: 1.25rem; padding-right: 1.25rem; }
-    .launch { width: 100%; justify-content: center; }
-  }
-
-  /* North-arrow cursor (after the arrow in the ES logo): solid black in neutral areas,
-     glowing white over anything clickable. Hotspot = arrow tip. */
-  :root {
-    --cur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='%230a0a0b' stroke='%23ffffff' stroke-opacity='0.85' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E") 16 3, auto;
-    --cur-hot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.05' stroke-width='6.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='5.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.12' stroke-width='4.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.18' stroke-width='3.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.3' stroke-width='2.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='%23ffffff' stroke='%231c1c20' stroke-opacity='0.6' stroke-width='0.8' stroke-linejoin='round'/%3E%3C/svg%3E") 16 3, pointer;
-  }
-  html, body { cursor: var(--cur); }
-  a, button, [role="button"], [data-lightbox], .card, .shot, .project, label, summary { cursor: var(--cur-hot); }
-  input, textarea, select { cursor: auto; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Architecture you can explore in the browser by Erick Sabando: Echo Basin, a whole town in real time, and the Yavapai-Apache Cultural Center presentation.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stage/stage.css">
+<link rel="modulepreload" href="ai-collaboration/vendor/three.js">
 </head>
-<body>
-  <header>
-    <a class="back" href="../portfolio.html">&larr; Back to portfolio</a>
-    <span class="brand">Erick Sabando &middot; Arch &middot; Designer &middot; Drafter &middot; Visualization Artist</span>
-  </header>
-  <main>
-    <div class="eyebrow">[ Selected Work &middot; Interactive ]</div>
-    <h1>Interactive Arch Viz</h1>
-    <p class="lead">Architecture you can explore in the browser: a whole town in real time, film walkthroughs and live 3D models, with nothing to install.</p>
-
-    <section class="feature" aria-labelledby="echo-title">
-      <a class="feature-visual" href="echo-basin/index.html" target="_blank" rel="noopener">
-        <img src="interactive-thumb-echo-basin.jpg" width="1600" height="1000" alt="Echo Basin at dusk: a light beam over the crater, a rainbow, and Serpentine Hall lit on the slope" />
-        <span class="play">Launch &#8599;</span>
-      </a>
-      <div>
-        <div class="feature-meta">ARC 401 &middot; Studio Eagle Bull</div>
-        <h2 id="echo-title">Echo Basin Interactive</h2>
-        <p>Echo Basin is a futuristic town set in a volcanic landscape, modeled on the real terrain of Sunset Crater, Arizona. Each ARC 401 team designed one civic building. I built the town in Unreal Engine 5 so all of them can be explored in one place, then converted it to run in the browser.</p>
-        <ul>
-          <li>Fly over the basin and into every team's building, and change the time and weather as you go</li>
-          <li>Walk Serpentine Hall in first or third person, ride the gondolas, or take off as a drone or a hawk</li>
-          <li>Open live floor plans, sections and an exploded axonometric of the hall</li>
-        </ul>
-        <a class="launch" href="echo-basin/index.html" target="_blank" rel="noopener">Launch Echo Basin <span>&#8599;</span></a>
-        <div class="note">Opens in a new tab &middot; Works on phones, best on a computer &middot; About 13 MB to start</div>
-        <div class="team">Serpentine Hall by Lopez + Associates: Liselle Lopez, Nick Zalle, Adelyne Bledsoe-Hartshorn, Nolan Hegnes and Erick Sabando. Other buildings by the ARC 401 teams CZR, Diversity, Lucky6, MNM and 828.</div>
-      </div>
-    </section>
-
-    <section class="feature" aria-labelledby="numkena-title">
-      <a class="feature-visual" href="numkena/index.html" target="_blank" rel="noopener">
-        <img src="interactive-thumb.jpg" width="1600" height="1000" alt="Torch-lit stone medallion from the Yavapai-Apache Cultural Center presentation" loading="lazy" />
-        <span class="play">Launch &#8599;</span>
-      </a>
-      <div>
-        <div class="feature-meta">ARC 401 &middot; Studio Eagle Bull</div>
-        <h2 id="numkena-title">Yavapai-Apache Cultural Center</h2>
-        <p>Dennis Numkena's Yavapai-Apache Cultural Center stood at the Montezuma Castle interchange near Camp Verde, Arizona, until it was lost to fire. Our team reconstructed it from what survives and tells its story through the people who rode, walked and gathered there.</p>
-        <ul>
-          <li>A film walkthrough of the drawing set, played straight through or stepped drawing by drawing</li>
-          <li>A live exploded 3D model with labeled parts and renders of each space</li>
-          <li>The story behind the building, and photographs of the physical model</li>
-        </ul>
-        <a class="launch" href="numkena/index.html" target="_blank" rel="noopener">Launch the presentation <span>&#8599;</span></a>
-        <div class="note">Opens in a new tab &middot; Best on a laptop or desktop &middot; About 22 MB</div>
-        <div class="team">Team: Liselle L&oacute;pez, Nick Zalle, Adelyn Bledsoe-Hartshorn, Nolan Hegnes and Erick Sabando.</div>
-      </div>
-    </section>
-  </main>
-  <footer>&copy; 2025 - Erick Sabando</footer>
-<script>
-/* "Back to portfolio": use history.back() only when we came from the main page
-   (restores its scroll position); otherwise follow the plain href. Kept out of
-   an inline onclick because Netlify's Pretty URLs post-processing mangles
-   quotes inside rewritten attributes. */
-(function () {
-  var b = document.querySelector('a.back');
-  if (!b) return;
-  b.addEventListener('click', function (e) {
-    try {
-      var r = new URL(document.referrer);
-      if (r.origin === location.origin &&
-          (r.pathname === '/' || r.pathname.indexOf('portfolio') > -1)) {
-        e.preventDefault();
-        history.back();
-      }
-    } catch (_) {}
-  });
-})();
-</script>
+<body data-scene="interactive">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="glassDistort" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.009 0.011" numOctaves="2" seed="11" result="n"/><feGaussianBlur in="n" stdDeviation="1" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div id="backdrop" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="stage/scenes/interactive-still-m.webp"><img id="poster" src="stage/scenes/interactive-still.webp" alt="" fetchpriority="high"></picture><canvas id="stage"></canvas></div>
+<div class="frame" aria-hidden="true"></div>
+<div class="capsule" aria-hidden="true"><i></i></div>
+<nav class="top" aria-label="Main">
+<a class="logo" href="../portfolio.html" aria-label="Erick Sabando, home"><img src="ai-collaboration/es-logo.webp" width="240" height="145" alt="Erick Sabando"></a>
+<ul><li><a href="../portfolio.html#work" class="here">Work</a></li><li><a href="../portfolio.html#skills">Skills</a></li><li><a href="../portfolio.html#experience">Experience</a></li><li><a href="../portfolio.html#about">About</a></li></ul>
+<div class="right"><button type="button" class="glass" id="motion" aria-label="Pause motion" title="Pause motion" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5v11M15.5 6.5v11"/><path d="M9 6.2 18 12l-9 5.8z"/></svg></button><a class="glass" href="../portfolio.html#contact">Get in touch</a></div>
+</nav>
+<main>
+<section data-chapter="open"><h1>Interactive Arch Viz</h1>
+<div class="cap low" data-cap="0"><p>Architecture you can explore in the browser.</p><p class="go">Scroll to fly in</p></div></section>
+<section data-chapter="1" style="--h:260" aria-label="Echo Basin Interactive"><div class="cap" data-cap="1" data-off="1.66"><h2>Echo Basin Interactive</h2><p>A futuristic town on the real terrain of Sunset Crater, Arizona. Every building in it was designed by an ARC 401 team, and all of them can be explored in one place.</p><p><a class="glass" href="echo-basin/index.html" target="_blank" rel="noopener">Launch Echo Basin</a></p><img class="alt" src="stage/scenes/interactive-1.webp" width="1200" height="675" loading="lazy" alt=""></div><div class="cap" data-cap="1" data-on="1.68" data-off="2.00"><h2>Serpentine Hall</h2><p>A council chamber, offices and an amphitheater cut into an old lava dome, by Lopez + Associates.</p><img class="alt" src="stage/scenes/interactive-1b.webp" width="1200" height="675" loading="lazy" alt=""></div></section>
+<section data-chapter="2" style="--h:220" aria-label="Yavapai-Apache Cultural Center"><div class="cap" data-cap="2"><h2>Yavapai-Apache Cultural Center</h2><p>Dennis Numkena’s lost building near Camp Verde, Arizona, reconstructed from what survives. The presentation takes it apart piece by piece.</p><p><a class="glass" href="numkena/index.html" target="_blank" rel="noopener">Launch the presentation</a></p><img class="alt" src="stage/scenes/interactive-2.webp" width="1200" height="675" loading="lazy" alt=""></div></section>
+<div data-chapter="end" class="rest">
+<section aria-labelledby="eb"><div class="work"><a class="pic" href="echo-basin/index.html" target="_blank" rel="noopener"><img src="interactive-arch-viz/echo-basin.webp" width="1600" height="1000" loading="lazy" alt="Echo Basin at dusk: a light beam over the crater, a rainbow, and Serpentine Hall lit on the slope"></a><div><h2 id="eb">Echo Basin Interactive</h2><p>I built the town in Unreal Engine 5, then converted it to run in the browser.</p><ul><li>Fly over the basin and into every team’s building, and change the time and weather as you go</li><li>Walk Serpentine Hall in first or third person, ride the gondolas, or take off as a drone or a hawk</li><li>Open live floor plans, sections and an exploded axonometric of the hall</li></ul><a class="glass" href="echo-basin/index.html" target="_blank" rel="noopener">Launch Echo Basin</a><p class="small">Opens in a new tab. Works on phones, best on a computer. About 13 MB to start.</p></div></div>
+<div class="fine"><p>ARC 401, Studio Eagle Bull. Serpentine Hall by Lopez + Associates: Liselle Lopez, Nick Zalle, Adelyne Bledsoe-Hartshorn, Nolan Hegnes and Erick Sabando.</p><p>Other buildings by the ARC 401 teams CZR, Diversity, Lucky6, MNM and 828.</p></div></section>
+<section aria-labelledby="yac"><div class="work flip"><a class="pic" href="numkena/index.html" target="_blank" rel="noopener"><img src="interactive-arch-viz/cultural-center.webp" width="1600" height="1000" loading="lazy" alt="The tower of the Yavapai-Apache Cultural Center in the reconstruction, with stained glass between its two tall walls"></a><div><h2 id="yac">Yavapai-Apache Cultural Center</h2><p>The building stood at the Montezuma Castle interchange until it was lost to fire. Our team reconstructed it and tells its story through the people who rode, walked and gathered there.</p><ul><li>A film walkthrough of the drawing set, played straight through or stepped drawing by drawing</li><li>A live exploded 3D model with labeled parts and renders of each space</li><li>The story behind the building, and photographs of the physical model</li></ul><a class="glass" href="numkena/index.html" target="_blank" rel="noopener">Launch the presentation</a><p class="small">Opens in a new tab. Best on a laptop or desktop. About 22 MB.</p></div></div>
+<div class="fine"><p>ARC 401, Studio Eagle Bull. Team: Liselle López, Nick Zalle, Adelyn Bledsoe-Hartshorn, Nolan Hegnes and Erick Sabando.</p></div></section>
+<footer><p><span>Next</span><a href="architectural-film.html">Architectural Film</a></p><p><a href="../portfolio.html#work">Back to the portfolio</a><span>© 2026 Erick Sabando</span></p></footer>
+</div>
+</main>
+<nav id="index" aria-label="Chapters"><a href="#" data-to="1">Echo Basin</a><a href="#" data-to="2">Cultural Center</a></nav>
+<div id="load" aria-hidden="true"><i></i></div>
+<div class="box" id="box" role="dialog" aria-modal="true" aria-label="Large view" hidden><button type="button" aria-label="Close">&times;</button><img src="data:," alt=""></div>
+<script src="stage/page.js"></script>
+<script type="module" src="stage/stage.js"></script>
 </body>
 </html>

@@ -1,152 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="utf-8">
 <title>Revit - Erick Sabando</title>
-<link rel="icon" href="../favicon.ico" sizes="any" />
-<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
-<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    min-height: 100vh;
-    background: radial-gradient(ellipse 120% 90% at 50% -10%, #2a2a2f, #121214 72%);
-    color: #f2f2f5;
-    font-family: "Archivo", system-ui, sans-serif;
-    display: flex; flex-direction: column;
-    -webkit-font-smoothing: antialiased;
-  }
-  header {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 1.6rem clamp(1.5rem, 4vw, 3.5rem);
-    border-bottom: 1px solid rgba(255,255,255,0.10);
-  }
-  .back {
-    font-family: "Geist Mono", monospace; font-size: 0.76rem; text-transform: uppercase;
-    letter-spacing: 0.18em; color: #a51c30; text-decoration: none;
-    transition: color 0.3s ease, transform 0.3s ease; display: inline-block;
-  }
-  .back:hover { color: #fff; transform: translateX(-3px); }
-  .brand {
-    font-family: "Geist Mono", monospace; font-size: 0.74rem; letter-spacing: 0.16em;
-    text-transform: uppercase; color: rgba(242,242,245,0.6);
-  }
-  main {
-    flex: 1; display: flex; flex-direction: column; justify-content: flex-start;
-    padding: clamp(3rem, 7vw, 5rem) clamp(1.5rem, 4vw, 3.5rem) 7rem; width: 100%; max-width: 1200px;
-  }
-  .eyebrow {
-    font-family: "Geist Mono", monospace; color: #a51c30; text-transform: uppercase;
-    letter-spacing: 0.22em; font-size: 0.8rem; margin-bottom: 1rem;
-  }
-  h1 {
-    font-family: "Anton", "Impact", sans-serif; text-transform: uppercase;
-    font-size: clamp(3rem, 13vw, 9rem); line-height: 0.9; letter-spacing: 0.02em;
-  }
-  .lead {
-    margin-top: 1.4rem; max-width: 56ch; color: rgba(242,242,245,0.72);
-    font-size: 1.12rem; line-height: 1.65;
-  }
-  /* project thumbnail (matches the "Things I'm proud of" cards) */
-  .work-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem; }
-  .card { text-decoration: none; color: inherit; display: block; max-width: 480px; }
-  .card-visual {
-    aspect-ratio: 16/10; border-radius: 12px; overflow: hidden; position: relative;
-    border: 1px solid rgba(255,255,255,0.20); background: #f4f1ea;
-    box-shadow: 0 12px 34px rgba(0,0,0,0.34);
-    opacity: 0.85; transition: opacity .4s ease, transform .4s ease, border-color .4s ease;
-  }
-  .card:hover .card-visual { opacity: 1; transform: scale(1.03); border-color: rgba(255,255,255,0.42); }
-  .card-visual img { width: 100%; height: 100%; object-fit: cover; }
-  .card-tag {
-    position: absolute; top: 1rem; left: 1rem; font-family: "Geist Mono", monospace;
-    font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.16em; color: #fff;
-    background: rgba(14,14,17,0.6); border: 1px solid rgba(255,255,255,0.28); border-radius: 999px;
-    padding: 0.34rem 0.8rem; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  }
-  .card-year { position: absolute; bottom: 1rem; right: 1rem; font-family: "Geist Mono", monospace;
-    font-size: 0.72rem; color: rgba(255,255,255,0.85); }
-  .card-title { font-family: "Anton", Impact, sans-serif; text-transform: uppercase;
-    font-size: 1.7rem; letter-spacing: 0.015em; margin-top: 1rem; }
-  .card-desc { color: rgba(242,242,245,0.7); margin-top: 0.4rem; font-size: 0.95rem; }
-  footer {
-    padding: 1.4rem clamp(1.5rem, 4vw, 3.5rem); border-top: 1px solid rgba(255,255,255,0.10);
-    font-family: "Geist Mono", monospace; font-size: 0.72rem; letter-spacing: 0.14em;
-    text-transform: uppercase; color: #a51c30;
-  }
-  /* mobile-subpage */
-  @media (max-width: 560px) {
-    header { padding: 1.1rem 1.25rem; }
-    .brand { display: none; }
-    main { padding-left: 1.25rem; padding-right: 1.25rem; }
-  }
-
-  /* North-arrow cursor (after the arrow in the ES logo): solid black in neutral areas,
-     glowing white over anything clickable. Hotspot = arrow tip. */
-  :root {
-    --cur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='%230a0a0b' stroke='%23ffffff' stroke-opacity='0.85' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E") 16 3, auto;
-    --cur-hot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.05' stroke-width='6.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='5.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.12' stroke-width='4.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.18' stroke-width='3.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.3' stroke-width='2.0' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L26.5 29 L16 21.5 L5.5 29 Z' fill='%23ffffff' stroke='%231c1c20' stroke-opacity='0.6' stroke-width='0.8' stroke-linejoin='round'/%3E%3C/svg%3E") 16 3, pointer;
-  }
-  html, body { cursor: var(--cur); }
-  a, button, [role="button"], [data-lightbox], .card, .shot, .project, label, summary { cursor: var(--cur-hot); }
-  input, textarea, select { cursor: auto; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Two studio projects modeled and documented in Revit by Erick Sabando: Hillside Daycare, an early-childhood center in seven modules, and Main Street Pavilion with its full construction set.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stage/stage.css">
+<link rel="modulepreload" href="ai-collaboration/vendor/three.js">
 </head>
-<body>
-  <header>
-    <a class="back" href="../portfolio.html">&larr; Back to portfolio</a>
-    <span class="brand">Erick Sabando &middot; Arch &middot; Designer &middot; Drafter &middot; Visualization Artist</span>
-  </header>
-  <main>
-    <div class="eyebrow">[ Selected Work ]</div>
-    <h1>Revit</h1>
-    <p class="lead">BIM-based architectural design - documentation, modeling, and rendered light
-      studies built in Autodesk Revit.</p>
-    <div class="work-grid">
-      <a class="card" href="hillside-daycare.html">
-        <div class="card-visual">
-          <img src="hillside-daycare/cover.jpg" alt="Hillside Daycare" />
-          <span class="card-tag">Revit &middot; Daycare</span>
-          <span class="card-year">2026</span>
-        </div>
-        <div class="card-title">Hillside Daycare</div>
-        <div class="card-desc">Seven-module studio project - plans, elevations, site, and rendered light studies.</div>
-      </a>
-      <a class="card" href="main-street-pavilion.html">
-        <div class="card-visual">
-          <img src="main-street-pavilion/cover.jpg" alt="Main Street Pavilion" />
-          <span class="card-tag">Revit &middot; Pavilion</span>
-          <span class="card-year">2025</span>
-        </div>
-        <div class="card-title">Main Street Pavilion</div>
-        <div class="card-desc">Civic pavilion in Autodesk Revit - full construction set with renderings.</div>
-      </a>
-    </div>
-  </main>
-  <footer>&copy; 2025 - Erick Sabando</footer>
-<script>
-/* "Back to portfolio": use history.back() only when we came from the main page
-   (restores its scroll position); otherwise follow the plain href. Kept out of
-   an inline onclick because Netlify's Pretty URLs post-processing mangles
-   quotes inside rewritten attributes. */
-(function () {
-  var b = document.querySelector('a.back');
-  if (!b) return;
-  b.addEventListener('click', function (e) {
-    try {
-      var r = new URL(document.referrer);
-      if (r.origin === location.origin &&
-          (r.pathname === '/' || r.pathname.indexOf('portfolio') > -1)) {
-        e.preventDefault();
-        history.back();
-      }
-    } catch (_) {}
-  });
-})();
-</script>
+<body data-scene="revit" class="titles">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="glassDistort" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.009 0.011" numOctaves="2" seed="11" result="n"/><feGaussianBlur in="n" stdDeviation="1" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div id="backdrop" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="stage/scenes/revit-still-m.webp"><img id="poster" src="stage/scenes/revit-still.webp" alt="" fetchpriority="high"></picture><canvas id="stage"></canvas></div>
+<div class="frame" aria-hidden="true"></div>
+<div class="capsule" aria-hidden="true"><i></i></div>
+<nav class="top" aria-label="Main">
+<a class="logo" href="../portfolio.html" aria-label="Erick Sabando, home"><img src="ai-collaboration/es-logo.webp" width="240" height="145" alt="Erick Sabando"></a>
+<ul><li><a href="../portfolio.html#work" class="here">Work</a></li><li><a href="../portfolio.html#skills">Skills</a></li><li><a href="../portfolio.html#experience">Experience</a></li><li><a href="../portfolio.html#about">About</a></li></ul>
+<div class="right"><button type="button" class="glass" id="motion" aria-label="Pause motion" title="Pause motion" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5v11M15.5 6.5v11"/><path d="M9 6.2 18 12l-9 5.8z"/></svg></button><a class="glass" href="../portfolio.html#contact">Get in touch</a></div>
+</nav>
+<main>
+<section data-chapter="open"><h1>Revit</h1>
+<div class="cap low" data-cap="0"><p class="more">Two buildings, modeled, drawn and documented in Revit.</p></div></section>
+<section data-chapter="1" data-stop="0.42" style="--h:230;--stop:0.42" aria-label="Hillside Daycare"><span class="halt" id="hillside-daycare"></span><div class="cap low" data-cap="1"><h2 class="said">Hillside Daycare</h2><p class="more">Two round volumes under two swooping roofs.</p><img class="alt" src="stage/scenes/revit-1.webp" width="1200" height="675" loading="lazy" alt=""></div></section>
+<div data-chapter="2" class="rest"><section aria-label="The project">
+<div class="work"><button type="button" class="pic shot" data-full="hillside-daycare/evening.webp" data-alt="Exterior rendering in the evening"><img src="hillside-daycare/evening.webp" width="1900" height="1010" loading="lazy" alt="The daycare in evening light, seen from the ramp"></button><div><h2>Two circles</h2><p>An early-childhood center for ARC 494, set into a hillside and developed in Revit over seven modules.</p><p>The north circle holds the entry, the staff rooms and a gross motor room under a round opening in the roof. The south circle belongs to the infants and toddlers.</p></div></div>
+<div class="work flip"><div class="cmp"><img src="hillside-daycare/playroom-6pm.webp" width="1900" height="1011" loading="lazy" alt="The playroom, 6 pm"><img class="was" src="hillside-daycare/playroom-7am.webp" width="1900" height="1011" loading="lazy" alt="The playroom, 7 am"><span class="l">7 am</span><span class="r">6 pm</span><i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" id="cmp1" aria-label="The playroom, 7 am and 6 pm"></div><div><h2>Morning and evening</h2><p>The light studies compare the same view at 7 in the morning and at 6 in the evening. Drag across the picture.</p></div></div>
+<div class="work"><button type="button" class="pic shot" data-full="hillside-daycare/play-pieces.webp" data-alt="Playroom with the play pieces"><img src="hillside-daycare/play-pieces.webp" width="1900" height="1463" loading="lazy" alt="The playroom with an octopus, a train and soft blocks"></button><div><h2>Things to climb on</h2><p>The last module fills the playroom: an octopus, a train, soft blocks and a rug full of planets, shown in a rendering and a detail section.</p></div></div>
+</section>
+<section aria-labelledby="mod"><h2 id="mod">The seven modules</h2><p>Each one opens as a PDF.</p><div class="sheets"><a class="shot" href="hillside-daycare/module-1.pdf" target="_blank" rel="noopener"><img src="hillside-daycare/module-1-s.webp" width="900" height="582" loading="lazy" alt=""><span>1. Floor plans and program</span></a><a class="shot" href="hillside-daycare/module-2.pdf" target="_blank" rel="noopener"><img src="hillside-daycare/module-2-s.webp" width="900" height="582" loading="lazy" alt=""><span>2. Plans, elevations and section</span></a><a class="shot" href="hillside-daycare/module-3.pdf" target="_blank" rel="noopener"><img src="hillside-daycare/module-3-s.webp" width="900" height="582" loading="lazy" alt=""><span>3. Elevations and exterior views</span></a><a class="shot" href="hillside-daycare/module-4.pdf" target="_blank" rel="noopener"><img src="hillside-daycare/module-4-s.webp" width="900" height="582" loading="lazy" alt=""><span>4. Site plan and stairs</span></a><a class="shot" href="hillside-daycare/module-5.pdf" target="_blank" rel="noopener"><img src="hillside-daycare/module-5-s.webp" width="900" height="582" loading="lazy" alt=""><span>5. Light studies</span></a><a class="shot" href="hillside-daycare/module-6.pdf" target="_blank" rel="noopener"><img src="hillside-daycare/module-6-s.webp" width="900" height="582" loading="lazy" alt=""><span>6. Renders, ceiling plan and section</span></a><a class="shot" href="hillside-daycare/module-7.pdf" target="_blank" rel="noopener"><img src="hillside-daycare/module-7-s.webp" width="900" height="582" loading="lazy" alt=""><span>7. Play pieces and detail section</span></a></div></section></div>
+<section data-chapter="3" data-stop="0.64" style="--h:300;--stop:0.64" aria-label="Main Street Pavilion"><span class="halt" id="main-street-pavilion"></span><div class="cap low" data-cap="3" data-on="3.42" data-off="3.92"><h2 class="said">Main Street Pavilion</h2><p class="more">A small pavilion with a wall of turned bricks.</p><img class="alt" src="stage/scenes/revit-3.webp" width="1200" height="675" loading="lazy" alt=""></div></section>
+<div data-chapter="end" class="rest"><section aria-label="The project">
+<div class="work"><button type="button" class="pic shot" data-full="main-street-pavilion/view.webp" data-alt="Main Street Pavilion from the street"><img src="main-street-pavilion/view.webp" width="1600" height="987" loading="lazy" alt="The pavilion from the street: a screen of turned bricks under one sloped roof"></button><div><h2>Behind the bricks</h2><p>A civic pavilion for ARC 494, designed and documented in Revit. One sloped roof covers two rooms, a lounge and an entry space.</p><p>The south wall is a screen of turned bricks. It swings out at the foot, straightens toward the roof and lets the light through the gaps.</p></div></div>
+<div class="work flip"><button type="button" class="pic shot" data-full="main-street-pavilion/inside.webp" data-alt="Rendering of the lounge"><img src="main-street-pavilion/inside.webp" width="1900" height="1426" loading="lazy" alt="The lounge: soft chairs on a round rug in front of the brick screen"></button><div><button type="button" class="pic shot" data-full="main-street-pavilion/brick.webp" data-alt="Close view of the brick screen"><img src="main-street-pavilion/brick.webp" width="1478" height="1785" loading="lazy" alt="Close view of the turned bricks"></button></div></div>
+<button type="button" class="pic shot wide" data-full="main-street-pavilion/outside.webp" data-alt="Exterior rendering"><img src="main-street-pavilion/outside.webp" width="1900" height="1457" loading="lazy" alt="The pavilion at dusk in front of the city"></button>
+</section>
+<section aria-labelledby="set"><h2 id="set">The set</h2><p>Eighteen sheets, from the site to the schedules. Click a drawing to read it.</p><div class="sheets"><button type="button" class="shot" data-full="main-street-pavilion/a101.webp"><img src="main-street-pavilion/a101-s.webp" width="900" height="643" loading="lazy" alt=""><span>Floor plan</span></button><button type="button" class="shot" data-full="main-street-pavilion/a202.webp"><img src="main-street-pavilion/a202-s.webp" width="900" height="643" loading="lazy" alt=""><span>South elevation</span></button><button type="button" class="shot" data-full="main-street-pavilion/a302.webp"><img src="main-street-pavilion/a302-s.webp" width="900" height="643" loading="lazy" alt=""><span>Section through the lounge</span></button><button type="button" class="shot" data-full="main-street-pavilion/a401.webp"><img src="main-street-pavilion/a401-s.webp" width="900" height="643" loading="lazy" alt=""><span>The walls pulled apart</span></button><button type="button" class="shot" data-full="main-street-pavilion/a203.webp"><img src="main-street-pavilion/a203-s.webp" width="900" height="643" loading="lazy" alt=""><span>East elevation</span></button><button type="button" class="shot" data-full="main-street-pavilion/c102.webp"><img src="main-street-pavilion/c102-s.webp" width="900" height="643" loading="lazy" alt=""><span>Site plan</span></button></div>
+<p class="pdf"><a class="glass" href="main-street-pavilion/module-7.pdf" target="_blank" rel="noopener">All 18 sheets, PDF</a><span>9 MB</span></p></section>
+<footer><p><span>Next</span><a href="ai-collaboration.html">AI Collaboration</a></p><p><a href="../portfolio.html#work">Back to the portfolio</a><span>© 2026 Erick Sabando</span></p></footer>
+</div>
+</main>
+<nav id="index" aria-label="Projects on this page"><a href="#hillside-daycare" data-to="1">Hillside Daycare</a><a href="#main-street-pavilion" data-to="3">Main Street Pavilion</a></nav>
+<div id="load" aria-hidden="true"><i></i></div>
+<div class="box" id="box" role="dialog" aria-modal="true" aria-label="Large view" hidden><button type="button" aria-label="Close">&times;</button><img src="data:," alt=""></div>
+<script src="stage/page.js"></script>
+<script type="module" src="stage/stage.js"></script>
 </body>
 </html>
